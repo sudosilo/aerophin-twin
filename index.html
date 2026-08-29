@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorized Press, Concept Drawing</title>
+<style>
+  :root{
+    --paper:#f7f5ef;
+    --grid:#e2ddd0;
+    --ink:#23211d;
+    --ink2:#5d574c;
+    --dim:#2a6091;
+    --safety:#b0432c;
+    --brass:#9a7b32;
+    --glass:rgba(122,166,196,0.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .sheet{max-width:860px;margin:0 auto;padding:28px 20px 64px;}
+  .plate{background:#fffefb;border:1px solid var(--grid);margin:0 0 26px;padding:10px 6px 4px;}
+  svg{display:block;width:100%;height:auto;}
+  .caption{font-size:12.5px;color:var(--ink2);letter-spacing:.02em;padding:2px 12px 10px;}
+  p{font-size:15.5px;line-height:1.62;margin:0 0 16px;max-width:64ch;}
+  .lede{font-size:17px;line-height:1.55;letter-spacing:-.01em;}
+  .stamp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px;}
+  text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--ink);}
+  .lbl{font-size:11.5px;fill:var(--ink);}
+  .lbl2{font-size:10.5px;fill:var(--ink2);}
+  .dimtxt{font-size:11px;fill:var(--dim);}
+  .safetxt{font-size:11.5px;fill:var(--safety);}
+  .leader{stroke:var(--ink2);stroke-width:.7;fill:none;}
+  .dimline{stroke:var(--dim);stroke-width:.7;fill:none;}
+  .outline{stroke:var(--ink);stroke-width:1.5;fill:#fff;}
+  .thin{stroke:var(--ink);stroke-width:1;fill:none;}
+  .phantom{stroke:var(--ink2);stroke-width:1;stroke-dasharray:7 4 2 4;fill:none;}
+  .center{stroke:var(--dim);stroke-width:.6;stroke-dasharray:12 3 2 3;}
+  .stage{position:relative;height:540px;background:linear-gradient(180deg,#fffefb 0%,#f1eee4 100%);
+    border:1px solid var(--grid);overflow:hidden;touch-action:none;cursor:grab;}
+  .stage.drag{cursor:grabbing;}
+  .stage canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;}
+  .lay{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
+  .tag{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;
+    color:var(--ink);background:rgba(255,254,251,.88);border:1px solid var(--grid);
+    border-radius:2px;padding:2px 6px;letter-spacing:.01em;}
+  .tag.hot{color:var(--safety);border-color:#e0bdb3;}
+  .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 12px 4px;}
+  .ctl button{font:inherit;font-size:12.5px;color:var(--ink);background:#fffefb;
+    border:1px solid #b9b3a4;border-radius:2px;padding:6px 14px;cursor:pointer;letter-spacing:.02em;}
+  .ctl button:hover{background:#f0ece1;}
+  .ctl button:focus-visible{outline:2px solid var(--dim);outline-offset:2px;}
+  .ctl input[type=range]{width:190px;accent-color:var(--safety);}
+  .ctl span{font-size:12px;color:var(--ink2);}
+  .warn{padding:26px;font-size:14px;color:var(--ink2);}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<p class="stamp">Concept study, motorized press, side elevation</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 650" role="img" aria-label="Side elevation of a motorized coffee press drawn to scale">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <marker id="arl" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+      <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#8d8779" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- ground -->
+  <line x1="120" y1="520" x2="700" y2="520" stroke="#23211d" stroke-width="1.6"/>
+  <line x1="120" y1="524" x2="700" y2="524" stroke="#c9c3b4" stroke-width="3"/>
+
+  <!-- base plate -->
+  <rect x="180" y="500" width="208" height="20" class="outline"/>
+  <rect x="180" y="500" width="208" height="20" fill="url(#hatch)" opacity=".35"/>
+  <path d="M196 500 v-5 M304 500 v-5" class="thin"/>
+
+  <!-- rear post -->
+  <rect x="340" y="285" width="48" height="215" class="outline"/>
+  <line x1="352" y1="300" x2="352" y2="488" stroke="#c9c3b4" stroke-width="1"/>
+
+  <!-- optional battery, phantom -->
+  <rect x="388" y="330" width="66" height="104" class="phantom" rx="4"/>
+  <line x1="388" y1="352" x2="454" y2="352" class="phantom"/>
+
+  <!-- head housing -->
+  <rect x="230" y="213" width="158" height="72" rx="7" class="outline"/>
+  <!-- motor -->
+  <rect x="316" y="225" width="64" height="48" rx="7" class="thin" fill="#fff"/>
+  <line x1="316" y1="249" x2="380" y2="249" class="center"/>
+  <!-- gearbox -->
+  <rect x="278" y="229" width="36" height="40" rx="3" class="thin" fill="#fff"/>
+  <path d="M284 236 h24 M284 244 h24 M284 252 h24 M284 260 h24" stroke="#9a7b32" stroke-width="1"/>
+  <!-- pinion -->
+  <circle cx="264" cy="249" r="13" class="thin" fill="#fff"/>
+  <circle cx="264" cy="249" r="4" class="thin"/>
+  <path d="M264 236 v-4 M264 262 v4 M251 249 h-4 M277 249 h4" stroke="#23211d" stroke-width="1"/>
+  <!-- speed dial on side face -->
+  <circle cx="300" cy="203" r="0" class="thin"/>
+  <circle cx="352" cy="199" r="14" class="thin" fill="#fff"/>
+  <path d="M352 199 L352 188" stroke="#b0432c" stroke-width="1.6"/>
+  <path d="M340 193 l-3 -2 M364 193 l3 -2 M338 205 l-4 1 M366 205 l4 -1" stroke="#5d574c" stroke-width=".8"/>
+  <line x1="352" y1="213" x2="352" y2="209" class="thin"/>
+  <!-- start button -->
+  <rect x="243" y="204" width="34" height="9" rx="4.5" class="thin" fill="#fff"/>
+
+  <!-- upper mast, swallows the rack rod -->
+  <rect x="240" y="135" width="20" height="78" class="outline"/>
+  <line x1="250" y1="135" x2="250" y2="520" class="center"/>
+
+  <!-- limit collar and switch inside mast -->
+  <rect x="236" y="168" width="28" height="10" rx="2" fill="#fff" stroke="#b0432c" stroke-width="1.4"/>
+  <rect x="260" y="164" width="12" height="18" rx="2" class="thin" fill="#fff"/>
+  <path d="M264 173 h6" stroke="#b0432c" stroke-width="1.2"/>
+
+  <!-- carafe, translucent -->
+  <rect x="198" y="318" width="104" height="182" rx="3" fill="var(--glass)" stroke="#23211d" stroke-width="1.5"/>
+  <rect x="203" y="323" width="94" height="172" rx="2" fill="none" stroke="#8fb4c9" stroke-width=".8"/>
+  <!-- lid collar -->
+  <rect x="194" y="295" width="112" height="23" rx="4" class="outline"/>
+  <circle cx="250" cy="306" r="12" class="thin" fill="#fff"/>
+  <!-- handle -->
+  <path d="M198 352 C 158 356, 152 430, 198 444" class="thin"/>
+  <path d="M198 362 C 170 368, 166 424, 198 434" class="thin"/>
+
+  <!-- rack rod, retracted position -->
+  <rect x="246" y="178" width="8" height="115" fill="#fff" stroke="#23211d" stroke-width="1.2"/>
+  <path d="M254 186 h5 M254 194 h5 M254 202 h5 M254 210 h5 M254 218 h5 M254 226 h5 M254 234 h5 M254 242 h5"
+        stroke="#9a7b32" stroke-width=".9"/>
+
+  <!-- spring cartridge, retracted -->
+  <rect x="233" y="293" width="34" height="52" rx="4" fill="#fff" stroke="#b0432c" stroke-width="1.6"/>
+  <path d="M237 300 l26 8 l-26 8 l26 8 l-26 8 l26 8" fill="none" stroke="#b0432c" stroke-width="1.1"/>
+
+  <!-- filter screen, retracted -->
+  <rect x="200" y="345" width="100" height="9" rx="2" class="outline"/>
+  <path d="M206 345 v9 M214 345 v9 M222 345 v9 M230 345 v9 M238 345 v9 M246 345 v9 M254 345 v9 M262 345 v9 M270 345 v9 M278 345 v9 M286 345 v9 M294 345 v9"
+        stroke="#8d8779" stroke-width=".7"/>
+
+  <!-- extended position, phantom -->
+  <rect x="233" y="429" width="34" height="52" rx="4" class="phantom"/>
+  <rect x="200" y="481" width="100" height="9" rx="2" class="phantom"/>
+  <line x1="246" y1="293" x2="246" y2="429" class="phantom"/>
+  <line x1="254" y1="293" x2="254" y2="429" class="phantom"/>
+
+  <!-- power inlet and cord -->
+  <rect x="382" y="504" width="10" height="12" rx="2" class="thin" fill="#fff"/>
+  <path d="M392 510 C 430 510, 448 500, 486 508 C 520 515, 540 505, 566 508" class="thin"/>
+  <rect x="566" y="502" width="20" height="12" rx="2" class="thin" fill="#fff"/>
+
+  <!-- left leaders -->
+  <path class="leader" d="M172 150 H238"/>
+  <text class="lbl" x="168" y="153" text-anchor="end">rod shroud</text>
+  <path class="leader" d="M172 173 H234"/>
+  <text class="lbl" x="168" y="176" text-anchor="end">travel collar, adjustable</text>
+  <path class="leader" d="M172 246 H244"/>
+  <text class="lbl" x="168" y="249" text-anchor="end">rack rod, donor tool</text>
+  <path class="leader" d="M172 310 H231"/>
+  <text class="safetxt" x="168" y="313" text-anchor="end">force limiting spring</text>
+  <path class="leader" d="M172 352 H198"/>
+  <text class="lbl" x="168" y="355" text-anchor="end">filter screen, quick release</text>
+  <path class="leader" d="M172 404 H240"/>
+  <text class="lbl" x="168" y="407" text-anchor="end">plunge path, down</text>
+  <path class="leader" d="M172 452 H198"/>
+  <text class="lbl" x="168" y="455" text-anchor="end">one liter glass carafe</text>
+  <path class="leader" d="M172 511 H196"/>
+  <text class="lbl" x="168" y="514" text-anchor="end">base plate, locating ring</text>
+
+  <!-- right leaders -->
+  <path class="leader" d="M410 176 H272"/>
+  <text class="lbl" x="416" y="179">travel switch, stops the drive</text>
+  <path class="leader" d="M410 199 H366"/>
+  <text class="lbl" x="416" y="202">speed dial, six positions</text>
+  <path class="leader" d="M410 226 L392 226 L340 249"/>
+  <text class="lbl" x="416" y="229">dc motor, donor tool</text>
+  <path class="leader" d="M410 252 L360 252 L300 249"/>
+  <text class="lbl" x="416" y="255">reduction gearbox and pinion</text>
+  <path class="leader" d="M410 278 L300 278 L262 213"/>
+  <text class="lbl" x="416" y="281">press and hold button</text>
+  <path class="leader" d="M470 340 H454"/>
+  <text class="lbl" x="476" y="343">optional battery, adds 2.5 depth</text>
+  <path class="leader" d="M470 452 H366"/>
+  <text class="lbl" x="476" y="455">rear post, cast aluminum</text>
+  <path class="leader" d="M600 540 L586 514"/>
+  <text class="lbl" x="606" y="543">12 volt supply</text>
+
+  <!-- dimensions -->
+  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M140 135 V520"/>
+  <line x1="146" y1="135" x2="240" y2="135" class="dimline"/>
+  <line x1="146" y1="520" x2="180" y2="520" class="dimline"/>
+  <text class="dimtxt" x="134" y="330" text-anchor="end" transform="rotate(-90 134 330)">14.75 overall height</text>
+
+  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M420 293 V429"/>
+  <line x1="268" y1="293" x2="426" y2="293" class="dimline"/>
+  <line x1="268" y1="429" x2="426" y2="429" class="dimline"/>
+  <text class="dimtxt" x="432" y="365">5.25 stroke</text>
+
+  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M198 545 H302"/>
+  <line x1="198" y1="500" x2="198" y2="551" class="dimline"/>
+  <line x1="302" y1="500" x2="302" y2="551" class="dimline"/>
+  <text class="dimtxt" x="250" y="561" text-anchor="middle">4.00 carafe</text>
+
+  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M180 583 H388"/>
+  <line x1="180" y1="524" x2="180" y2="589" class="dimline"/>
+  <line x1="388" y1="524" x2="388" y2="589" class="dimline"/>
+  <text class="dimtxt" x="284" y="599" text-anchor="middle">8.00 depth</text>
+
+  <path class="leader" d="M330 495 L268 495"/>
+  <text class="safetxt" x="336" y="498">0.40 floor clearance at stop</text>
+
+  <!-- scale bar -->
+  <g>
+    <rect x="120" y="612" width="156" height="9" fill="none" stroke="#23211d" stroke-width="1"/>
+    <rect x="120" y="612" width="26" height="9" fill="#23211d"/>
+    <rect x="172" y="612" width="26" height="9" fill="#23211d"/>
+    <rect x="224" y="612" width="26" height="9" fill="#23211d"/>
+    <text class="lbl2" x="120" y="637">0</text>
+    <text class="lbl2" x="272" y="637">6 inches</text>
+  </g>
+
+  <!-- title block -->
+  <g>
+    <rect x="520" y="596" width="248" height="46" fill="none" stroke="#23211d" stroke-width="1"/>
+    <line x1="520" y1="612" x2="768" y2="612" stroke="#23211d" stroke-width=".7"/>
+    <line x1="520" y1="627" x2="768" y2="627" stroke="#23211d" stroke-width=".7"/>
+    <text class="lbl2" x="527" y="608">side elevation, glass shown transparent</text>
+    <text class="lbl2" x="527" y="623">all dimensions in inches</text>
+    <text class="lbl2" x="527" y="638">sheet one of three</text>
+  </g>
+</svg>
+</div>
+<p class="caption">Sheet one. Retracted position solid, plunged position phantom.</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 400" role="img" aria-label="Detail of the force limiting spring cartridge at twice scale">
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <marker id="arl2" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+      <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <line x1="300" y1="24" x2="300" y2="330" class="center"/>
+
+  <!-- rack rod stub -->
+  <rect x="286" y="26" width="28" height="46" fill="#fff" stroke="#23211d" stroke-width="1.5"/>
+  <path d="M314 34 h8 M314 44 h8 M314 54 h8 M314 64 h8" stroke="#9a7b32" stroke-width="1"/>
+  <path d="M286 26 l-6 -6 M314 26 l6 -6" class="thin"/>
+
+  <!-- outer sleeve -->
+  <rect x="266" y="72" width="68" height="112" rx="5" fill="#fff" stroke="#b0432c" stroke-width="1.8"/>
+  <!-- top cap -->
+  <rect x="266" y="72" width="68" height="12" fill="#fff" stroke="#b0432c" stroke-width="1.4"/>
+  <!-- spring -->
+  <path d="M274 90 l52 12 l-52 12 l52 12 l-52 12 l52 12 l-52 12 l52 10"
+        fill="none" stroke="#b0432c" stroke-width="1.6"/>
+  <!-- inner flange -->
+  <rect x="272" y="166" width="56" height="12" rx="2" fill="#fff" stroke="#23211d" stroke-width="1.3"/>
+  <!-- inner shaft -->
+  <rect x="288" y="178" width="24" height="72" fill="#fff" stroke="#23211d" stroke-width="1.4"/>
+  <!-- bayonet -->
+  <rect x="278" y="250" width="44" height="18" rx="3" fill="#fff" stroke="#23211d" stroke-width="1.4"/>
+  <path d="M278 259 h-8 M322 259 h8" stroke="#23211d" stroke-width="1.4"/>
+  <!-- filter screen -->
+  <rect x="200" y="268" width="200" height="14" rx="3" fill="#fff" stroke="#23211d" stroke-width="1.5"/>
+  <path d="M208 268 v14 M218 268 v14 M228 268 v14 M238 268 v14 M248 268 v14 M258 268 v14 M268 268 v14 M278 268 v14 M288 268 v14 M298 268 v14 M308 268 v14 M318 268 v14 M328 268 v14 M338 268 v14 M348 268 v14 M358 268 v14 M368 268 v14 M378 268 v14 M388 268 v14"
+        stroke="#8d8779" stroke-width=".8"/>
+  <!-- silicone rim -->
+  <rect x="194" y="266" width="8" height="18" rx="3" fill="#e6ddc8" stroke="#23211d" stroke-width="1"/>
+  <rect x="398" y="266" width="8" height="18" rx="3" fill="#e6ddc8" stroke="#23211d" stroke-width="1"/>
+
+  <path class="leader" d="M470 48 H322"/>
+  <text class="lbl" x="476" y="51">rack rod arrives from the gearbox above</text>
+  <path class="leader" d="M470 78 H336"/>
+  <text class="lbl" x="476" y="81">sleeve threads onto the rod end</text>
+  <path class="leader" d="M470 122 H330"/>
+  <text class="safetxt" x="476" y="125">compression spring, yields at five pounds</text>
+  <path class="leader" d="M470 172 H330"/>
+  <text class="lbl" x="476" y="175">flange rides down the bore, ninety thousandths free travel</text>
+  <path class="leader" d="M470 216 H314"/>
+  <text class="lbl" x="476" y="219">stainless inner shaft, the only wet metal</text>
+  <path class="leader" d="M470 259 H330"/>
+  <text class="lbl" x="476" y="262">quarter turn bayonet, screen comes off for washing</text>
+  <path class="leader" d="M180 300 L240 285"/>
+  <text class="lbl" x="176" y="303" text-anchor="end">mesh and silicone rim, stock parts</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M150 72 V184"/>
+  <line x1="156" y1="72" x2="266" y2="72" class="dimline"/>
+  <line x1="156" y1="184" x2="266" y2="184" class="dimline"/>
+  <text class="dimtxt" x="144" y="132" text-anchor="end">2.15</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M266 344 H334"/>
+  <line x1="266" y1="190" x2="266" y2="350" class="dimline"/>
+  <line x1="334" y1="190" x2="334" y2="350" class="dimline"/>
+  <text class="dimtxt" x="300" y="362" text-anchor="middle">1.30</text>
+
+  <g>
+    <rect x="60" y="352" width="78" height="9" fill="none" stroke="#23211d" stroke-width="1"/>
+    <rect x="60" y="352" width="26" height="9" fill="#23211d"/>
+    <rect x="112" y="352" width="26" height="9" fill="#23211d"/>
+    <text class="lbl2" x="60" y="378">0</text>
+    <text class="lbl2" x="134" y="378">1.5 inches, drawn at twice size</text>
+  </g>
+</svg>
+</div>
+<p class="caption">Sheet two. Force limiting cartridge, twice scale.</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 300" role="img" aria-label="Donor caulking tool shown with the parts that carry over">
+  <line x1="120" y1="150" x2="700" y2="150" class="center"/>
+
+  <!-- battery -->
+  <rect x="132" y="150" width="70" height="86" rx="6" class="outline"/>
+  <path d="M148 158 h38" class="thin"/>
+  <!-- grip -->
+  <path d="M202 150 v78 a10 10 0 0 0 10 10 h30 a10 10 0 0 0 10 -10 v-78 z" class="outline"/>
+  <!-- trigger -->
+  <path d="M256 168 c 14 4, 16 22, 2 30 l0 -30 z" fill="#fff" stroke="#23211d" stroke-width="1.4"/>
+  <!-- body -->
+  <rect x="202" y="104" width="132" height="46" rx="8" class="outline"/>
+  <rect x="212" y="112" width="60" height="30" rx="6" class="thin" fill="#fff"/>
+  <rect x="278" y="114" width="34" height="26" rx="3" class="thin" fill="#fff"/>
+  <circle cx="330" cy="127" r="11" class="thin" fill="#fff"/>
+  <!-- speed dial -->
+  <circle cx="236" cy="163" r="12" class="thin" fill="#fff"/>
+  <path d="M236 163 v-9" stroke="#b0432c" stroke-width="1.6"/>
+  <!-- rack rod -->
+  <rect x="334" y="121" width="240" height="12" fill="#fff" stroke="#23211d" stroke-width="1.3"/>
+  <path d="M342 121 v-6 M354 121 v-6 M366 121 v-6 M378 121 v-6 M390 121 v-6 M402 121 v-6 M414 121 v-6 M426 121 v-6 M438 121 v-6 M450 121 v-6 M462 121 v-6 M474 121 v-6 M486 121 v-6 M498 121 v-6 M510 121 v-6 M522 121 v-6 M534 121 v-6"
+        stroke="#9a7b32" stroke-width="1"/>
+  <!-- plunger disc -->
+  <rect x="574" y="110" width="10" height="34" rx="2" class="outline"/>
+  <!-- tube cradle -->
+  <path d="M400 150 h230" class="thin"/>
+  <path d="M414 150 a 14 14 0 0 0 14 14 h180" class="thin"/>
+  <rect x="584" y="112" width="96" height="50" rx="4" class="phantom"/>
+
+  <path class="leader" d="M150 262 L167 240"/>
+  <text class="lbl" x="146" y="265" text-anchor="end">pack</text>
+  <path class="leader" d="M242 268 L242 176"/>
+  <text class="lbl" x="238" y="278" text-anchor="end">speed dial and trigger, both carry over</text>
+  <path class="leader" d="M300 78 L242 104"/>
+  <text class="lbl" x="306" y="81">motor and reduction gearbox, carry over</text>
+  <path class="leader" d="M470 62 H470 L470 115"/>
+  <text class="lbl" x="466" y="59" text-anchor="end">rack rod, carries over</text>
+  <path class="leader" d="M626 196 L626 164"/>
+  <text class="lbl" x="632" y="199">sealant tube, replaced by the carafe</text>
+
+  <text class="lbl2" x="120" y="292">Donor tool, cordless sealant gun, drawn at half the scale of sheet one.</text>
+</svg>
+</div>
+<p class="caption">Sheet three. What the donor tool contributes.</p>
+
+<div class="plate">
+  <div class="stage" id="stage-cut">
+    <canvas id="cv-cut"></canvas>
+    <div class="lay" id="lb-cut"></div>
+  </div>
+  <div class="ctl">
+    <button id="btn-play">pause</button>
+    <button id="btn-view">reset view</button>
+    <span id="phase">drag to orbit</span>
+  </div>
+</div>
+<p class="caption">Sheet four. Solid model, near quarter removed, running one plunge cycle.</p>
+
+<div class="plate">
+  <div class="stage" id="stage-exp">
+    <canvas id="cv-exp"></canvas>
+    <div class="lay" id="lb-exp"></div>
+  </div>
+  <div class="ctl">
+    <input id="sl-exp" type="range" min="0" max="100" value="100" aria-label="separation">
+    <button id="btn-spin">stop rotation</button>
+    <span>slide to collapse the assembly</span>
+  </div>
+</div>
+<p class="caption">Sheet five. Exploded along the drive axis, fifteen pieces.</p>
+
+<p class="lede">The machine is a countertop column. A one liter glass carafe sits in a locating ring on a cast base, a post carries the drive head over the center of the carafe, and the sealant gun rack rod comes straight down through the lid instead of straight back through a tube cradle.</p>
+
+<p>Four parts move over from the donor tool with no change at all. The brushed twelve volt motor, the reduction gearbox behind it, the toothed rack rod, and the six position speed dial that already turns down to a crawl. The slowest two settings put the screen through the coffee in something between twenty and forty seconds, which is the range that keeps fines on the bottom and out of the cup. The trigger becomes a press and hold button on the head, so letting go stops the plunge exactly the way letting go of a caulk gun does.</p>
+
+<p>The one part that has to be invented is the red cartridge on sheet two. A sealant gun pushes several hundred pounds because cold sealant needs it, and a glass carafe would break long before that motor felt anything. So the rod does not touch the screen. It threads into a sleeve, the sleeve holds a compression spring, and the spring pushes an inner stainless shaft that carries the screen. The spring is picked to start collapsing at about five pounds, so a wedged grounds bed or a hand in the way just compresses the spring while the rod keeps traveling, and the glass never sees the motor. That single component is the difference between an appliance and a hazard.</p>
+
+<p>Travel stops twice over. An adjustable collar on the rod up inside the shroud trips a switch that cuts the drive with the screen four tenths of an inch off the carafe floor, and the collar slides for people who use a smaller carafe. The anti drip reverse that already exists in the donor tool backs the screen up a few tenths when the button releases, which is convenient here because it unloads the grounds bed before pouring.</p>
+
+<p>Everything that touches coffee comes apart in one motion. The screen assembly is a quarter turn off the shaft, and it is the stock mesh and silicone rim from an ordinary press, so replacements are two dollars at any grocery store. The stainless shaft is the only metal that ever goes below the water line.</p>
+
+<p>Power is a twelve volt wall supply at the back of the base, which keeps the machine light and the price low, and the same voltage means a slide on pack can hang off the rear of the post for anyone who wants it cordless. That option adds two and a half inches of depth and about a pound.</p>
+
+<p>Building the solid model on sheet four caught something the flat drawing hid. At full plunge the rack rod climbs so far out of the carafe that its upper end nearly leaves the pinion, so the shroud grew about an inch to keep four or five teeth meshed at the bottom of the stroke. That is the whole reason to model a thing before cutting metal. The running cycle also shows the anti drip retract doing real work, lifting the screen a quarter inch off the grounds bed the moment the button releases, which is what keeps the puck from being disturbed while pouring.</p>
+
+<p>Sheet five separates the fifteen pieces along the drive axis. Reading top to bottom, the shroud and travel collar, the head with the motor and gearbox and pinion inside it, the rack rod, the spring cartridge, the stainless shaft, the bayonet and screen, the carafe, the lid collar, the post, and the base with its locating ring. Only six of those need to be made new. The rest are either stock press parts or come straight out of the donor tool.</p>
+
+<p>Standing size is fourteen and three quarter inches tall, eight deep, six wide. That clears the eighteen inch gap between a countertop and the upper cabinets, which is the constraint that actually decides whether a gadget like this lives on the counter or in a closet.</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(!window.THREE){
+    document.getElementById('stage-cut').innerHTML='<p class="warn">The three dimensional sheets need a browser with WebGL and a network connection for the geometry library. Sheets one through three above are complete on their own.</p>';
+    document.getElementById('stage-exp').innerHTML='<p class="warn">Same as above.</p>';
+    return;
+  }
+  var T=THREE, PI=Math.PI;
+  var CUT=[new T.Plane(new T.Vector3(-1,0,0),0.0), new T.Plane(new T.Vector3(0,0,-1),1.31)];
+
+  function M(color,extra,clip){
+    var o={color:color,roughness:0.6,metalness:0.12,side:T.DoubleSide};
+    if(extra) for(var k in extra) o[k]=extra[k];
+    if(clip){o.clippingPlanes=CUT;o.clipIntersection=true;}
+    return new T.MeshStandardMaterial(o);
+  }
+
+  function build(clip){
+    var g=new T.Group(), P={};
+    function add(name,geo,mat,x,y,z,rx,ry,rz){
+      var m=new T.Mesh(geo,mat);
+      m.position.set(x,y,z);
+      if(rx||ry||rz) m.rotation.set(rx||0,ry||0,rz||0);
+      P[name]=m; g.add(m); return m;
+    }
+    var mBase=M(0xd7d1c2,null,false), mHouse=M(0xe9e5db,null,clip),
+        mDark=M(0xb5aea0,{metalness:0.35,roughness:0.45},clip),
+        mBrass=M(0xc2a35a,{metalness:0.6,roughness:0.35},clip),
+        mSteel=M(0x9ea4a9,{metalness:0.7,roughness:0.3},false),
+        mRed=M(0xb0432c,{roughness:0.5},false),
+        mScreen=M(0xc7ccd0,{metalness:0.6,roughness:0.35},false),
+        mGlass=new T.MeshStandardMaterial({color:0x8fb6cc,transparent:true,opacity:0.2,
+          roughness:0.08,metalness:0.0,side:T.DoubleSide,depthWrite:false}),
+        mCoffee=M(0x6b4226,{roughness:0.35},clip),
+        mGround=M(0x3c2417,{roughness:0.9},clip),
+        mSoft=M(0xe3dac4,null,false);
+
+    add('base',new T.BoxGeometry(6,0.77,8),mBase,0,0.385,0);
+    add('ring',new T.TorusGeometry(2.08,0.06,8,44),mBase,0,0.80,1.31,PI/2,0,0);
+    add('post',new T.BoxGeometry(2.0,8.27,1.85),mHouse,0,4.905,-3.075);
+    add('head',new T.BoxGeometry(2.6,2.77,6.08),mHouse,0,10.42,-0.96);
+    add('motor',new T.CylinderGeometry(0.95,0.95,2.46,28),mDark,0,10.42,-2.46,PI/2,0,0);
+    add('gear',new T.BoxGeometry(1.6,1.54,1.38),mBrass,0,10.42,-0.46);
+    add('pinion',new T.CylinderGeometry(0.5,0.5,0.7,20),mBrass,0,9.70,0.79,0,0,PI/2);
+    add('dial',new T.CylinderGeometry(0.55,0.55,0.16,22),mDark,1.34,10.9,-2.0,0,0,PI/2);
+    add('button',new T.BoxGeometry(1.2,0.22,0.6),mDark,0,11.86,0.7);
+    add('mast',new T.BoxGeometry(0.9,4.0,0.9),mHouse,0,13.81,1.31);
+    add('switch',new T.BoxGeometry(0.34,0.7,0.34),mRed,0.55,13.9,1.31);
+
+    add('glass',new T.CylinderGeometry(2,2,7,54,1,true),mGlass,0,4.27,1.31);
+    add('floor',new T.CylinderGeometry(1.98,1.98,0.16,54),mGlass,0,0.85,1.31);
+    add('lid',new T.CylinderGeometry(2.16,2.16,0.88,44),mHouse,0,8.21,1.31);
+    add('handle',new T.TorusGeometry(1.15,0.14,9,26,PI),mSoft,0,4.3,3.30,0,PI/2,PI/2);
+
+    add('coffee',new T.CylinderGeometry(1.85,1.85,4.9,54,1,true),mCoffee,0,3.42,1.31);
+    add('capA',new T.PlaneGeometry(1.85,4.9),mCoffee,0.001,3.42,2.235,0,PI/2,0);
+    add('capB',new T.PlaneGeometry(1.85,4.9),mCoffee,0.925,3.42,1.311);
+    add('grounds',new T.CylinderGeometry(1.85,1.85,0.5,54),mGround,0,1.18,1.31);
+    add('gcapA',new T.PlaneGeometry(1.85,0.5),mGround,0.002,1.18,2.235,0,PI/2,0);
+    add('gcapB',new T.PlaneGeometry(1.85,0.5),mGround,0.925,1.18,1.312);
+
+    var mv=new T.Group();
+    function addm(name,geo,mat,x,y,z,rx,ry,rz){
+      var m=new T.Mesh(geo,mat);
+      m.position.set(x,y,z);
+      if(rx||ry||rz) m.rotation.set(rx||0,ry||0,rz||0);
+      P[name]=m; mv.add(m); return m;
+    }
+    addm('rod',new T.CylinderGeometry(0.16,0.16,6.5,16),mSteel,0,12.15,1.31);
+    for(var i=0;i<14;i++) addm('t'+i,new T.BoxGeometry(0.1,0.12,0.14),mBrass,0,9.15+i*0.44,1.13);
+    addm('collar',new T.BoxGeometry(0.78,0.26,0.78),mRed,0,14.55,1.31);
+    addm('cart',new T.CylinderGeometry(0.65,0.65,2.0,26),mRed,0,7.90,1.31);
+    addm('shaft',new T.CylinderGeometry(0.2,0.2,0.75,16),mSteel,0,6.55,1.31);
+    addm('bay',new T.CylinderGeometry(0.42,0.42,0.3,18),mSteel,0,6.30,1.31);
+    addm('screen',new T.CylinderGeometry(1.85,1.85,0.22,54),mScreen,0,6.05,1.31);
+    addm('rim',new T.TorusGeometry(1.84,0.09,8,54),mSoft,0,6.05,1.31,PI/2,0,0);
+    g.add(mv);
+    P._mv=mv; P._g=g;
+    return P;
+  }
+
+  function stage(canvasId,layerId,opts){
+    var canvas=document.getElementById(canvasId), holder=canvas.parentNode,
+        layer=document.getElementById(layerId);
+    var r=new T.WebGLRenderer({canvas:canvas,antialias:true});
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    r.localClippingEnabled=true;
+    var sc=new T.Scene(); sc.background=new T.Color(0xf7f5ef);
+    var cam=new T.PerspectiveCamera(30,1,0.1,300);
+    sc.add(new T.HemisphereLight(0xffffff,0xcfc7b4,0.85));
+    var d1=new T.DirectionalLight(0xffffff,0.75); d1.position.set(9,14,10); sc.add(d1);
+    var d2=new T.DirectionalLight(0xffffff,0.3); d2.position.set(-8,6,-9); sc.add(d2);
+    var P=build(opts.clip); sc.add(P._g);
+
+    var az=opts.az, el=opts.el, dist=opts.dist, tgt=new T.Vector3(0,opts.ty,opts.tz||0);
+    function place(){
+      cam.position.set(tgt.x+dist*Math.cos(el)*Math.sin(az), tgt.y+dist*Math.sin(el),
+        tgt.z+dist*Math.cos(el)*Math.cos(az));
+      cam.lookAt(tgt);
+    }
+    function resize(){
+      var w=holder.clientWidth,h=holder.clientHeight;
+      if(!w||!h) return;
+      r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+    }
+    window.addEventListener('resize',resize); resize(); place();
+
+    var down=false,px=0,py=0;
+    holder.addEventListener('pointerdown',function(e){down=true;px=e.clientX;py=e.clientY;
+      holder.classList.add('drag');holder.setPointerCapture(e.pointerId);opts.onDrag&&opts.onDrag();});
+    holder.addEventListener('pointermove',function(e){
+      if(!down) return;
+      az-=(e.clientX-px)*0.007; el+=(e.clientY-py)*0.005;
+      if(opts.clamp){az=Math.max(0.22,Math.min(1.30,az));}
+      el=Math.max(-0.12,Math.min(0.85,el));
+      px=e.clientX;py=e.clientY;place();
+    });
+    holder.addEventListener('pointerup',function(){down=false;holder.classList.remove('drag');});
+    holder.addEventListener('pointercancel',function(){down=false;holder.classList.remove('drag');});
+
+    var tags=[];
+    (opts.labels||[]).forEach(function(L){
+      var el2=document.createElement('div');
+      el2.className='tag'+(L.hot?' hot':'');
+      el2.textContent=L.text;
+      layer.appendChild(el2);
+      tags.push({el:el2,part:L.part,dx:L.dx||0,dy:L.dy||0});
+    });
+    var v=new T.Vector3();
+    function marks(){
+      var w=holder.clientWidth,h=holder.clientHeight;
+      tags.forEach(function(t){
+        var m=P[t.part]; if(!m){t.el.style.display='none';return;}
+        m.getWorldPosition(v); v.project(cam);
+        if(v.z>1){t.el.style.display='none';return;}
+        t.el.style.display='block';
+        t.el.style.left=((v.x*0.5+0.5)*w+t.dx)+'px';
+        t.el.style.top=((-v.y*0.5+0.5)*h+t.dy)+'px';
+      });
+    }
+    return {P:P,cam:cam,render:function(){r.render(sc,cam);marks();},
+      home:function(){az=opts.az;el=opts.el;dist=opts.dist;place();},
+      spin:function(a){az+=a;place();},resize:resize};
+  }
+
+  var cut=stage('cv-cut','lb-cut',{clip:true,az:0.78,el:0.30,dist:36,ty:7.4,tz:0.6,clamp:true,
+    labels:[
+      {part:'motor',text:'motor and gearbox'},
+      {part:'pinion',text:'pinion on rack',dx:66,dy:-8},
+      {part:'cart',text:'spring cartridge',hot:true,dx:-72},
+      {part:'screen',text:'screen',dx:-46,dy:16},
+      {part:'grounds',text:'grounds bed',dx:-58,dy:10},
+      {part:'collar',text:'travel collar',hot:true,dx:70}
+    ]});
+
+  var exp=stage('cv-exp','lb-exp',{clip:false,az:0.85,el:0.16,dist:46,ty:8.2,tz:0.4,clamp:false,
+    labels:[
+      {part:'collar',text:'travel collar and switch',dx:96},
+      {part:'mast',text:'rod shroud',dx:-58},
+      {part:'head',text:'head, motor inside',dx:88},
+      {part:'rod',text:'rack rod',dx:-52},
+      {part:'cart',text:'spring cartridge',hot:true,dx:-76},
+      {part:'screen',text:'screen and bayonet',dx:86},
+      {part:'lid',text:'lid collar',dx:62},
+      {part:'glass',text:'carafe',dx:-48},
+      {part:'post',text:'post',dx:-42},
+      {part:'base',text:'base and locating ring',dx:-92}
+    ]});
+  ['coffee','capA','capB','grounds','gcapA','gcapB'].forEach(function(n){exp.P[n].visible=false;});
+
+  var OFF={mast:[0,5.6,0],collar:[0,4.9,0.6],rod:[0,3.3,0.8],head:[0,2.3,-2.4],
+    motor:[0,2.9,-6.2],gear:[0,2.1,-4.2],pinion:[0,1.5,-3.0],dial:[0,2.3,-2.4],
+    button:[0,2.3,-2.4],switch:[0,4.9,1.6],cart:[0,0.8,2.4],shaft:[0,-0.4,3.2],
+    bay:[0,-1.2,3.8],screen:[0,-2.0,4.4],rim:[0,-2.6,5.0],lid:[0,1.4,5.6],
+    glass:[0,-1.6,6.4],floor:[0,-2.4,6.4],handle:[0,-1.6,6.4],post:[0,-1.2,-5.0],
+    base:[0,-3.2,0],ring:[0,-2.6,1.2]};
+  var HOME={};
+  for(var k in OFF){ if(exp.P[k]) HOME[k]=exp.P[k].position.clone(); }
+  function setExplode(t){
+    for(var k in OFF){
+      var m=exp.P[k]; if(!m) continue;
+      m.position.set(HOME[k].x+OFF[k][0]*t, HOME[k].y+OFF[k][1]*t, HOME[k].z+OFF[k][2]*t);
+    }
+    exp.P._mv.position.set(0,0,0);
+  }
+
+  var slider=document.getElementById('sl-exp');
+  slider.addEventListener('input',function(){setExplode(slider.value/100);});
+  setExplode(1);
+
+  var spinning=true, btnSpin=document.getElementById('btn-spin');
+  btnSpin.addEventListener('click',function(){
+    spinning=!spinning; btnSpin.textContent=spinning?'stop rotation':'rotate';
+  });
+
+  var playing=true, clock=0, last=performance.now(), btnPlay=document.getElementById('btn-play'),
+      phase=document.getElementById('phase');
+  btnPlay.addEventListener('click',function(){
+    playing=!playing; btnPlay.textContent=playing?'pause':'play';
+  });
+  document.getElementById('btn-view').addEventListener('click',function(){cut.home();});
+
+  var STROKE=4.85;
+  function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function cycle(t){
+    t=t%9.2;
+    if(t<0.8) return {f:0,n:'ready, screen parked under the lid'};
+    if(t<5.0) return {f:ease((t-0.8)/4.2),n:'plunging, twenty five seconds at dial two'};
+    if(t<5.5) return {f:1-0.06*((t-5.0)/0.5),n:'button released, anti drip retract'};
+    if(t<6.6) return {f:0.94,n:'holding, ready to pour'};
+    if(t<8.2) return {f:0.94*(1-ease((t-6.6)/1.6)),n:'screen lifting for the next brew'};
+    return {f:0,n:'ready, screen parked under the lid'};
+  }
+
+  function frame(now){
+    var dt=Math.min((now-last)/1000,0.06); last=now;
+    if(playing) clock+=dt;
+    var c=cycle(clock);
+    cut.P._mv.position.y=-STROKE*c.f;
+    var gh=0.5+0.55*c.f;
+    cut.P.grounds.scale.y=gh/0.5;
+    cut.P.grounds.position.y=0.93+gh/2;
+    cut.P.gcapA.scale.y=gh/0.5; cut.P.gcapA.position.y=0.93+gh/2;
+    cut.P.gcapB.scale.y=gh/0.5; cut.P.gcapB.position.y=0.93+gh/2;
+    if(phase) phase.textContent=c.n;
+    if(spinning) exp.spin(0.0022);
+    cut.render(); exp.render();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
