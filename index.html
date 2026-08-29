@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motorized Press, Concept Drawing</title>
+<title>Two Coffee Machines, Drawing Set</title>
 <style>
   :root{
     --paper:#f7f5ef;
@@ -12,16 +12,18 @@
     --ink2:#5d574c;
     --dim:#2a6091;
     --safety:#b0432c;
+    --lock:#3f6e4a;
     --brass:#9a7b32;
     --glass:rgba(122,166,196,0.16);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
     font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
-  .sheet{max-width:860px;margin:0 auto;padding:28px 20px 64px;}
+  .sheet{max-width:880px;margin:0 auto;padding:28px 20px 64px;}
   .plate{background:#fffefb;border:1px solid var(--grid);margin:0 0 26px;padding:10px 6px 4px;}
   svg{display:block;width:100%;height:auto;}
   .caption{font-size:12.5px;color:var(--ink2);letter-spacing:.02em;padding:2px 12px 10px;}
+  @media (max-width:640px){.stage{width:70%;height:300px;}}
   p{font-size:15.5px;line-height:1.62;margin:0 0 16px;max-width:64ch;}
   .lede{font-size:17px;line-height:1.55;letter-spacing:-.01em;}
   .stamp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px;}
@@ -36,8 +38,12 @@
   .thin{stroke:var(--ink);stroke-width:1;fill:none;}
   .phantom{stroke:var(--ink2);stroke-width:1;stroke-dasharray:7 4 2 4;fill:none;}
   .center{stroke:var(--dim);stroke-width:.6;stroke-dasharray:12 3 2 3;}
-  .stage{position:relative;height:540px;background:linear-gradient(180deg,#fffefb 0%,#f1eee4 100%);
-    border:1px solid var(--grid);overflow:hidden;touch-action:none;cursor:grab;}
+  .locktxt{font-size:11.5px;fill:var(--lock);}
+  .med{stroke:var(--ink);stroke-width:1.4;fill:none;}
+  .rule{border:0;border-top:1px solid var(--grid);margin:44px 0 30px;}
+  .stage{position:relative;width:74%;min-width:210px;max-width:520px;margin:0 auto;
+    height:360px;background:linear-gradient(180deg,#fffefb 0%,#f1eee4 100%);
+    border:1px solid var(--grid);overflow:hidden;touch-action:pan-y;cursor:grab;}
   .stage.drag{cursor:grabbing;}
   .stage canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;}
   .lay{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
@@ -45,7 +51,8 @@
     color:var(--ink);background:rgba(255,254,251,.88);border:1px solid var(--grid);
     border-radius:2px;padding:2px 6px;letter-spacing:.01em;}
   .tag.hot{color:var(--safety);border-color:#e0bdb3;}
-  .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 12px 4px;}
+  .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:12px;padding:12px 12px 4px;}
   .ctl button{font:inherit;font-size:12.5px;color:var(--ink);background:#fffefb;
     border:1px solid #b9b3a4;border-radius:2px;padding:6px 14px;cursor:pointer;letter-spacing:.02em;}
   .ctl button:hover{background:#f0ece1;}
@@ -58,18 +65,22 @@
 <body>
 <div class="sheet">
 
+<p class="stamp">Two machines, one set of sheets. Part one, motorized column press. Part two, spring press brew head.</p>
+
+
+
 <p class="stamp">Concept study, motorized press, side elevation</p>
 
 <div class="plate">
 <svg viewBox="0 0 780 650" role="img" aria-label="Side elevation of a motorized coffee press drawn to scale">
   <defs>
-    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+    <marker id="ar1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
       <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
     </marker>
-    <marker id="arl" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+    <marker id="arl1" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
       <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
     </marker>
-    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <pattern id="hatch1" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#8d8779" stroke-width="1"/>
     </pattern>
   </defs>
@@ -80,7 +91,7 @@
 
   <!-- base plate -->
   <rect x="180" y="500" width="208" height="20" class="outline"/>
-  <rect x="180" y="500" width="208" height="20" fill="url(#hatch)" opacity=".35"/>
+  <rect x="180" y="500" width="208" height="20" fill="url(#hatch1)" opacity=".35"/>
   <path d="M196 500 v-5 M304 500 v-5" class="thin"/>
 
   <!-- rear post -->
@@ -193,22 +204,22 @@
   <text class="lbl" x="606" y="543">12 volt supply</text>
 
   <!-- dimensions -->
-  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M140 135 V520"/>
+  <path class="dimline" marker-start="url(#arl1)" marker-end="url(#ar1)" d="M140 135 V520"/>
   <line x1="146" y1="135" x2="240" y2="135" class="dimline"/>
   <line x1="146" y1="520" x2="180" y2="520" class="dimline"/>
   <text class="dimtxt" x="134" y="330" text-anchor="end" transform="rotate(-90 134 330)">14.75 overall height</text>
 
-  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M420 293 V429"/>
+  <path class="dimline" marker-start="url(#arl1)" marker-end="url(#ar1)" d="M420 293 V429"/>
   <line x1="268" y1="293" x2="426" y2="293" class="dimline"/>
   <line x1="268" y1="429" x2="426" y2="429" class="dimline"/>
   <text class="dimtxt" x="432" y="365">5.25 stroke</text>
 
-  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M198 545 H302"/>
+  <path class="dimline" marker-start="url(#arl1)" marker-end="url(#ar1)" d="M198 545 H302"/>
   <line x1="198" y1="500" x2="198" y2="551" class="dimline"/>
   <line x1="302" y1="500" x2="302" y2="551" class="dimline"/>
   <text class="dimtxt" x="250" y="561" text-anchor="middle">4.00 carafe</text>
 
-  <path class="dimline" marker-start="url(#arl)" marker-end="url(#ar)" d="M180 583 H388"/>
+  <path class="dimline" marker-start="url(#arl1)" marker-end="url(#ar1)" d="M180 583 H388"/>
   <line x1="180" y1="524" x2="180" y2="589" class="dimline"/>
   <line x1="388" y1="524" x2="388" y2="589" class="dimline"/>
   <text class="dimtxt" x="284" y="599" text-anchor="middle">8.00 depth</text>
@@ -233,7 +244,7 @@
     <line x1="520" y1="627" x2="768" y2="627" stroke="#23211d" stroke-width=".7"/>
     <text class="lbl2" x="527" y="608">side elevation, glass shown transparent</text>
     <text class="lbl2" x="527" y="623">all dimensions in inches</text>
-    <text class="lbl2" x="527" y="638">sheet one of three</text>
+    <text class="lbl2" x="527" y="638">sheet one of ten</text>
   </g>
 </svg>
 </div>
@@ -242,10 +253,10 @@
 <div class="plate">
 <svg viewBox="0 0 780 400" role="img" aria-label="Detail of the force limiting spring cartridge at twice scale">
   <defs>
-    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+    <marker id="ar21" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
       <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
     </marker>
-    <marker id="arl2" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+    <marker id="arl21" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
       <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
     </marker>
   </defs>
@@ -294,12 +305,12 @@
   <path class="leader" d="M180 300 L240 285"/>
   <text class="lbl" x="176" y="303" text-anchor="end">mesh and silicone rim, stock parts</text>
 
-  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M150 72 V184"/>
+  <path class="dimline" marker-start="url(#arl21)" marker-end="url(#ar21)" d="M150 72 V184"/>
   <line x1="156" y1="72" x2="266" y2="72" class="dimline"/>
   <line x1="156" y1="184" x2="266" y2="184" class="dimline"/>
   <text class="dimtxt" x="144" y="132" text-anchor="end">2.15</text>
 
-  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M266 344 H334"/>
+  <path class="dimline" marker-start="url(#arl21)" marker-end="url(#ar21)" d="M266 344 H334"/>
   <line x1="266" y1="190" x2="266" y2="350" class="dimline"/>
   <line x1="334" y1="190" x2="334" y2="350" class="dimline"/>
   <text class="dimtxt" x="300" y="362" text-anchor="middle">1.30</text>
@@ -362,26 +373,26 @@
 <p class="caption">Sheet three. What the donor tool contributes.</p>
 
 <div class="plate">
-  <div class="stage" id="stage-cut">
-    <canvas id="cv-cut"></canvas>
-    <div class="lay" id="lb-cut"></div>
+  <div class="stage" id="stage-cut1">
+    <canvas id="cv-cut1"></canvas>
+    <div class="lay" id="lb-cut1"></div>
   </div>
   <div class="ctl">
-    <button id="btn-play">pause</button>
-    <button id="btn-view">reset view</button>
-    <span id="phase">drag to orbit</span>
+    <button id="btn-play1">pause</button>
+    <button id="btn-view1">reset view</button>
+    <span id="phase1">drag sideways to orbit</span>
   </div>
 </div>
 <p class="caption">Sheet four. Solid model, near quarter removed, running one plunge cycle.</p>
 
 <div class="plate">
-  <div class="stage" id="stage-exp">
-    <canvas id="cv-exp"></canvas>
-    <div class="lay" id="lb-exp"></div>
+  <div class="stage" id="stage-exp1">
+    <canvas id="cv-exp1"></canvas>
+    <div class="lay" id="lb-exp1"></div>
   </div>
   <div class="ctl">
-    <input id="sl-exp" type="range" min="0" max="100" value="100" aria-label="separation">
-    <button id="btn-spin">stop rotation</button>
+    <input id="sl-exp1" type="range" min="0" max="100" value="100" aria-label="separation">
+    <button id="btn-spin1">stop rotation</button>
     <span>slide to collapse the assembly</span>
   </div>
 </div>
@@ -405,17 +416,367 @@
 
 <p>Standing size is fourteen and three quarter inches tall, eight deep, six wide. That clears the eighteen inch gap between a countertop and the upper cabinets, which is the constraint that actually decides whether a gadget like this lives on the counter or in a closet.</p>
 
+<hr class="rule">
+
+
+
+<p class="stamp">xxxxxxxxxx / spring press brew head, drawing set</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 700" role="img" aria-label="Full section elevation of the spring press brew head">
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <marker id="arl2" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+      <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <pattern id="hA2" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#8d8779" stroke-width="1"/>
+    </pattern>
+    <pattern id="hB2" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#8d8779" stroke-width="1"/>
+    </pattern>
+    <pattern id="mesh2" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#8d8779" stroke-width=".8"/>
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#8d8779" stroke-width=".8"/>
+    </pattern>
+  </defs>
+
+  <line x1="300" y1="143" x2="300" y2="600" class="center"/>
+
+  <!-- stand -->
+  <path d="M244.5 560 H355.5 L352.5 537.5 H247.5 Z" fill="url(#hA2)" stroke="#23211d" stroke-width="1.4"/>
+  <line x1="210" y1="560" x2="400" y2="560" stroke="#23211d" stroke-width="1.6"/>
+
+  <!-- glass cup, walls -->
+  <path d="M261 537.5 L255 447.5 L258 447.5 L264 537.5 Z" fill="var(--glass)" stroke="#23211d" stroke-width="1.2"/>
+  <path d="M339 537.5 L345 447.5 L342 447.5 L336 537.5 Z" fill="var(--glass)" stroke="#23211d" stroke-width="1.2"/>
+  <path d="M264 537.5 H336" class="thin"/>
+  <!-- milk and coffee -->
+  <rect x="262.5" y="522.5" width="75" height="15" fill="#f0e3c4" stroke="#23211d" stroke-width=".9"/>
+  <rect x="262.5" y="491" width="75" height="31.5" fill="#5c3a24" stroke="#23211d" stroke-width=".9"/>
+
+  <!-- funnel shell -->
+  <path d="M253.5 403.25 L288 442.25 L292 442.25 L257.5 403.25 Z" fill="url(#hA2)" stroke="#23211d" stroke-width="1.3"/>
+  <path d="M346.5 403.25 L312 442.25 L308 442.25 L342.5 403.25 Z" fill="url(#hA2)" stroke="#23211d" stroke-width="1.3"/>
+
+  <!-- rest flange -->
+  <rect x="210" y="398.75" width="42.75" height="9" fill="url(#hB2)" stroke="#23211d" stroke-width="1.3"/>
+  <rect x="347.25" y="398.75" width="42.75" height="9" fill="url(#hB2)" stroke="#23211d" stroke-width="1.3"/>
+
+  <!-- chamber tube walls -->
+  <rect x="249.75" y="260.75" width="3.75" height="142.5" fill="url(#hA2)" stroke="#23211d" stroke-width="1.3"/>
+  <rect x="346.5" y="260.75" width="3.75" height="142.5" fill="url(#hA2)" stroke="#23211d" stroke-width="1.3"/>
+
+  <!-- filter and puck -->
+  <rect x="255" y="372.5" width="90" height="21" fill="#33200f" stroke="#23211d" stroke-width="1"/>
+  <rect x="255" y="392.6" width="90" height="1.8" fill="url(#mesh2)" stroke="#23211d" stroke-width="1"/>
+
+  <!-- piston -->
+  <rect x="254.25" y="291.5" width="91.5" height="21" fill="url(#hA2)" stroke="#23211d" stroke-width="1.4"/>
+  <circle cx="254.25" cy="302" r="2.6" fill="#2a2a2a"/>
+  <circle cx="345.75" cy="302" r="2.6" fill="#2a2a2a"/>
+  <!-- piston at bottom of stroke, phantom -->
+  <rect x="254.25" y="342.5" width="91.5" height="21" class="phantom"/>
+
+  <!-- rod, not sectioned -->
+  <rect x="295.5" y="185" width="9" height="117" fill="#fff" stroke="#23211d" stroke-width="1.2"/>
+  <!-- hex post -->
+  <rect x="292.5" y="170" width="15" height="15" fill="#fff" stroke="#23211d" stroke-width="1.2"/>
+  <!-- ball knob -->
+  <circle cx="300" cy="156.5" r="13.5" fill="#fff" stroke="#23211d" stroke-width="1.4"/>
+  <rect x="311" y="153" width="4.5" height="4.5" fill="#b0432c"/>
+
+  <!-- spring -->
+  <path d="M277.5 261.5 A22.5 6 0 0 0 322.5 265.25 M322.5 265.25 A22.5 6 0 0 0 277.5 269
+           M277.5 269 A22.5 6 0 0 0 322.5 272.75 M322.5 272.75 A22.5 6 0 0 0 277.5 276.5
+           M277.5 276.5 A22.5 6 0 0 0 322.5 280.25 M322.5 280.25 A22.5 6 0 0 0 277.5 284
+           M277.5 284 A22.5 6 0 0 0 322.5 287.75 M322.5 287.75 A22.5 6 0 0 0 277.5 291.5"
+        fill="none" stroke="#23211d" stroke-width="1.6"/>
+
+  <!-- lid -->
+  <rect x="243" y="236" width="52.5" height="27" fill="url(#hB2)" stroke="#23211d" stroke-width="1.4"/>
+  <rect x="304.5" y="236" width="52.5" height="27" fill="url(#hB2)" stroke="#23211d" stroke-width="1.4"/>
+  <!-- collar, hex bore -->
+  <rect x="285" y="216.5" width="30" height="21" fill="#4a4642" stroke="#23211d" stroke-width="1.2"/>
+  <rect x="295.5" y="216.5" width="9" height="21" fill="#fff" stroke="#23211d" stroke-width="1"/>
+  <!-- damper sleeve and rod -->
+  <rect x="318" y="263" width="18" height="21" fill="#3a3733" stroke="#23211d" stroke-width="1.2"/>
+  <rect x="324" y="272" width="6" height="30" fill="#fff" stroke="#23211d" stroke-width="1.1"/>
+
+  <!-- twist lock tabs and grooves -->
+  <rect x="241" y="257.75" width="15" height="6" fill="#cfcac0" stroke="#23211d" stroke-width="1.1"/>
+  <rect x="344" y="257.75" width="15" height="6" fill="#cfcac0" stroke="#23211d" stroke-width="1.1"/>
+  <rect x="238" y="255" width="21" height="11.5" fill="none" stroke="#3f6e4a" stroke-width="1.5"/>
+  <rect x="341" y="255" width="21" height="11.5" fill="none" stroke="#3f6e4a" stroke-width="1.5"/>
+
+  <!-- left leaders -->
+  <path class="leader" d="M196 156 H286"/>
+  <text class="lbl" x="192" y="159" text-anchor="end">ball knob, one control for twist and pull</text>
+  <path class="leader" d="M196 177 H292"/>
+  <text class="lbl" x="192" y="180" text-anchor="end">hex post, keys into the collar</text>
+  <path class="leader" d="M196 227 H285"/>
+  <text class="lbl" x="192" y="230" text-anchor="end">hex collar, turns the lid</text>
+  <path class="leader" d="M196 249 H243"/>
+  <text class="lbl" x="192" y="252" text-anchor="end">lid, 304 stainless, 76 outside</text>
+  <path class="leader" d="M196 277 H277"/>
+  <text class="safetxt" x="192" y="280" text-anchor="end">spring, 302 wire, cocked at 20</text>
+  <path class="leader" d="M196 302 H254"/>
+  <text class="lbl" x="192" y="305" text-anchor="end">piston, 61 billet, u cup seal</text>
+  <path class="leader" d="M196 353 H254"/>
+  <text class="lbl" x="192" y="356" text-anchor="end">piston at end of stroke</text>
+  <path class="leader" d="M196 383 H255"/>
+  <text class="lbl" x="192" y="386" text-anchor="end">coffee puck</text>
+  <path class="leader" d="M196 424 H272"/>
+  <text class="lbl" x="192" y="427" text-anchor="end">funnel, one cone fits many cups</text>
+  <path class="leader" d="M196 492 H257"/>
+  <text class="lbl" x="192" y="495" text-anchor="end">150 ml borosilicate cup</text>
+  <path class="leader" d="M196 549 H246"/>
+  <text class="lbl" x="192" y="552" text-anchor="end">stand, 70 billet</text>
+
+  <!-- right leaders -->
+  <path class="leader" d="M404 157 H316"/>
+  <text class="lbl" x="410" y="160">index mark, shows twist position</text>
+  <path class="leader" d="M404 208 L380 208 L362 258"/>
+  <text class="locktxt" x="410" y="211">twist lock, three tabs and grooves</text>
+  <path class="leader" d="M404 273 H336"/>
+  <text class="lbl" x="410" y="276">damper cartridge under the lid</text>
+  <path class="leader" d="M404 296 H330"/>
+  <text class="lbl" x="410" y="299">damper rod on the piston</text>
+  <path class="leader" d="M446 373 H350"/>
+  <text class="lbl" x="452" y="376">chamber, 67 outside, 62 bore</text>
+  <path class="leader" d="M446 393 H345"/>
+  <text class="lbl" x="452" y="396">316 mesh filter, 60 disc</text>
+  <path class="leader" d="M446 403 H390"/>
+  <text class="lbl" x="452" y="418">rest flange, 316 plate, 120 outside</text>
+  <path class="leader" d="M446 505 H338"/>
+  <text class="lbl" x="452" y="508">brew runs down the cone wall</text>
+
+  <!-- dimensions -->
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M160 143 V560"/>
+  <line x1="166" y1="143" x2="286" y2="143" class="dimline"/>
+  <line x1="166" y1="560" x2="244" y2="560" class="dimline"/>
+  <text class="dimtxt" x="154" y="352" text-anchor="end" transform="rotate(-90 154 352)">278 overall</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M228 291.5 V342.5"/>
+  <line x1="222" y1="291.5" x2="254" y2="291.5" class="dimline"/>
+  <line x1="222" y1="342.5" x2="254" y2="342.5" class="dimline"/>
+  <text class="dimtxt" x="222" y="317" text-anchor="end">34 stroke</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M414 260.75 V403.25"/>
+  <line x1="356" y1="260.75" x2="420" y2="260.75" class="dimline"/>
+  <line x1="356" y1="403.25" x2="420" y2="403.25" class="dimline"/>
+  <text class="dimtxt" x="426" y="335">95 chamber</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M253.5 340 H346.5"/>
+  <text class="dimtxt" x="300" y="336" text-anchor="middle">62 bore</text>
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M254.25 285 H345.75"/>
+  <text class="dimtxt" x="300" y="281" text-anchor="middle">61 piston</text>
+
+  <path class="dimline" marker-start="url(#arl2)" marker-end="url(#ar2)" d="M210 620 H390"/>
+  <line x1="210" y1="412" x2="210" y2="626" class="dimline"/>
+  <line x1="390" y1="412" x2="390" y2="626" class="dimline"/>
+  <text class="dimtxt" x="300" y="636" text-anchor="middle">120 flange</text>
+
+  <g>
+    <rect x="452" y="600" width="150" height="9" fill="none" stroke="#23211d" stroke-width="1"/>
+    <rect x="452" y="600" width="30" height="9" fill="#23211d"/>
+    <rect x="512" y="600" width="30" height="9" fill="#23211d"/>
+    <rect x="572" y="600" width="30" height="9" fill="#23211d"/>
+    <text class="lbl2" x="452" y="625">0</text>
+    <text class="lbl2" x="598" y="625">100 mm</text>
+  </g>
+
+  <g>
+    <rect x="520" y="646" width="248" height="46" fill="none" stroke="#23211d" stroke-width="1"/>
+    <line x1="520" y1="662" x2="768" y2="662" stroke="#23211d" stroke-width=".7"/>
+    <line x1="520" y1="677" x2="768" y2="677" stroke="#23211d" stroke-width=".7"/>
+    <text class="lbl2" x="527" y="658">full section, rod and knob not sectioned</text>
+    <text class="lbl2" x="527" y="673">all dimensions in millimeters</text>
+    <text class="lbl2" x="527" y="688">sheet six of ten</text>
+  </g>
+</svg>
+</div>
+<p class="caption">Sheet six. Full section, brewer resting on a 150 ml cup, piston shown cocked with the end of stroke phantomed.</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 400" role="img" aria-label="Piston seal detail and twist lock detail at three times size">
+  <defs>
+    <marker id="ar22" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+    <marker id="arl22" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+      <path d="M9,1 L0,4.5 L9,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <text class="lbl2" x="40" y="26">detail a, piston and bore, three times size</text>
+  <text class="lbl2" x="440" y="26">detail b, twist lock, three times size</text>
+
+  <!-- DETAIL A -->
+  <line x1="60" y1="60" x2="60" y2="330" class="center"/>
+  <!-- bore wall -->
+  <rect x="199" y="60" width="11" height="270" fill="url(#hA2)" stroke="#23211d" stroke-width="1.4"/>
+  <!-- piston body -->
+  <rect x="60" y="140" width="137" height="63" fill="url(#hA2)" stroke="#23211d" stroke-width="1.6"/>
+  <!-- seal groove and u cup -->
+  <path d="M183 152 h14 v39 h-14 z" fill="#fffefb" stroke="#23211d" stroke-width="1.2"/>
+  <path d="M185 155 h10 v33 h-10 v-9 h5 v-15 h-5 z" fill="#2f2f2f" stroke="#1a1a1a" stroke-width="1"/>
+  <!-- rod -->
+  <rect x="60" y="60" width="14" height="80" fill="#fff" stroke="#23211d" stroke-width="1.2"/>
+  <!-- filter and puck below -->
+  <rect x="60" y="268" width="139" height="6" fill="url(#mesh2)" stroke="#23211d" stroke-width="1"/>
+  <rect x="60" y="274" width="139" height="56" fill="#33200f" stroke="#23211d" stroke-width="1"/>
+
+  <path class="leader" d="M300 120 L196 150"/>
+  <text class="lbl" x="306" y="123">seal groove in the billet</text>
+  <path class="leader" d="M300 168 L198 170"/>
+  <text class="safetxt" x="306" y="171">u cup lip, silicone or fkm, still open</text>
+  <path class="leader" d="M300 214 L204 214"/>
+  <text class="lbl" x="306" y="217">2.5 wall, 62 bore</text>
+  <path class="leader" d="M300 271 L200 271"/>
+  <text class="lbl" x="306" y="274">mesh disc rides on the puck</text>
+  <path class="leader" d="M300 300 L200 300"/>
+  <text class="lbl" x="306" y="303">puck, 30 cm2 of face at 0.33 to 0.66 bar</text>
+
+  <path class="dimline" marker-start="url(#arl22)" marker-end="url(#ar22)" d="M40 140 V203"/>
+  <text class="dimtxt" x="34" y="175" text-anchor="end">14</text>
+
+  <!-- DETAIL B -->
+  <!-- tube wall vertical, tab, lid groove -->
+  <rect x="470" y="120" width="16" height="180" fill="url(#hA2)" stroke="#23211d" stroke-width="1.4"/>
+  <rect x="486" y="196" width="46" height="20" fill="#cfcac0" stroke="#23211d" stroke-width="1.3"/>
+  <path d="M540 150 h44 v130 h-44 z" fill="url(#hB2)" stroke="#23211d" stroke-width="1.4"/>
+  <path d="M540 188 h-10 v36 h10" fill="none" stroke="#3f6e4a" stroke-width="2"/>
+  <path d="M530 188 h-14 v-10 h24" fill="none" stroke="#3f6e4a" stroke-width="2"/>
+  <path d="M614 200 a 26 26 0 0 1 -22 26" fill="none" stroke="#3f6e4a" stroke-width="1.6"/>
+  <path d="M614 200 l-6 -8 l12 2 z" fill="#3f6e4a"/>
+
+  <path class="leader" d="M470 96 L494 194"/>
+  <text class="lbl" x="466" y="93" text-anchor="end">tab on the chamber rim, 4.75 sheet</text>
+  <path class="leader" d="M640 150 L586 168"/>
+  <text class="lbl" x="646" y="153">lid, groove cut in the skirt</text>
+  <path class="locktxt" d="M0 0"/>
+  <text class="locktxt" x="646" y="212">sixty degrees of twist locks it</text>
+  <path class="leader" d="M640 208 L618 208"/>
+  <text class="lbl" x="646" y="262">the tab carries the cocked spring load,</text>
+  <text class="lbl" x="646" y="278">so there is no separate latch</text>
+  <path class="leader" d="M640 258 L536 240"/>
+
+  <g>
+    <rect x="40" y="360" width="90" height="9" fill="none" stroke="#23211d" stroke-width="1"/>
+    <rect x="40" y="360" width="30" height="9" fill="#23211d"/>
+    <rect x="100" y="360" width="30" height="9" fill="#23211d"/>
+    <text class="lbl2" x="40" y="385">0</text>
+    <text class="lbl2" x="126" y="385">30 mm</text>
+  </g>
+</svg>
+</div>
+<p class="caption">Sheet seven. The seal and the lock, the two places this design lives or dies.</p>
+
+<div class="plate">
+<svg viewBox="0 0 780 380" role="img" aria-label="Stroke cycle diagram">
+  <defs>
+    <marker id="ar32" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,1 L9,4.5 L0,8" fill="none" stroke="#2a6091" stroke-width="1"/>
+    </marker>
+  </defs>
+  <!-- axes -->
+  <line x1="90" y1="290" x2="700" y2="290" stroke="#23211d" stroke-width="1.2"/>
+  <line x1="90" y1="60" x2="90" y2="290" stroke="#23211d" stroke-width="1.2"/>
+  <text class="lbl2" x="84" y="64" text-anchor="end">34</text>
+  <text class="lbl2" x="84" y="294" text-anchor="end">0</text>
+  <text class="lbl2" x="60" y="180" text-anchor="end" transform="rotate(-90 60 180)">piston travel, mm</text>
+
+  <!-- phase bands -->
+  <rect x="90" y="60" width="61" height="230" fill="#eef1e9"/>
+  <rect x="151" y="60" width="213" height="230" fill="#f6ece8"/>
+  <rect x="364" y="60" width="31" height="230" fill="#efece3"/>
+  <rect x="395" y="60" width="213" height="230" fill="#eaf0f4"/>
+  <rect x="608" y="60" width="92" height="230" fill="#eef1e9"/>
+  <g stroke="#cdc7b8" stroke-width=".8">
+    <line x1="151" y1="60" x2="151" y2="296"/>
+    <line x1="364" y1="60" x2="364" y2="296"/>
+    <line x1="395" y1="60" x2="395" y2="296"/>
+    <line x1="608" y1="60" x2="608" y2="296"/>
+  </g>
+  <text class="lbl2" x="120" y="312" text-anchor="middle">unlock</text>
+  <text class="lbl2" x="257" y="312" text-anchor="middle">press</text>
+  <text class="lbl2" x="379" y="326" text-anchor="middle">hold</text>
+  <text class="lbl2" x="501" y="312" text-anchor="middle">retract</text>
+  <text class="lbl2" x="654" y="312" text-anchor="middle">relock</text>
+
+  <!-- travel curve -->
+  <path d="M90 290 H151 L364 60 H395 L608 290 H700" fill="none" stroke="#b0432c" stroke-width="2.2"/>
+  <!-- knob twist curve -->
+  <path d="M90 268 L151 200 L608 200 L700 268" fill="none" stroke="#3f6e4a" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <!-- drip -->
+  <path d="M90 286 H364 L395 276 L700 276" fill="none" stroke="#2a6091" stroke-width="1.6" stroke-dasharray="2 3"/>
+
+  <text class="safetxt" x="270" y="150">piston travel</text>
+  <text class="locktxt" x="430" y="193">knob twist, sixty degrees</text>
+  <text class="dimtxt" x="430" y="268">cup fill, seven per stroke</text>
+
+  <text class="lbl2" x="90" y="344">one full cycle runs about three seconds at the modeled rate. the piston is held off the puck by six</text>
+  <text class="lbl2" x="90" y="360">millimeters at the bottom of the stroke, and the damper is what sets how long the press itself takes.</text>
+</svg>
+</div>
+<p class="caption">Sheet eight. Cycle timing, one stroke.</p>
+
+<div class="plate">
+  <div class="stage" id="stage-cut2">
+    <canvas id="cv-cut2"></canvas>
+    <div class="lay" id="lb-cut2"></div>
+  </div>
+  <div class="ctl">
+    <button id="btn-play2">pause</button>
+    <button id="btn-view2">reset view</button>
+    <span id="phase2">drag sideways to orbit</span>
+  </div>
+</div>
+<p class="caption">Sheet nine. Solid model, near quarter removed, cup filling stroke after stroke.</p>
+
+<div class="plate">
+  <div class="stage" id="stage-exp2">
+    <canvas id="cv-exp2"></canvas>
+    <div class="lay" id="lb-exp2"></div>
+  </div>
+  <div class="ctl">
+    <input id="sl-exp2" type="range" min="0" max="100" value="100" aria-label="separation">
+    <button id="btn-spin2">stop rotation</button>
+    <span>slide to collapse the assembly</span>
+  </div>
+</div>
+<p class="caption">Sheet ten. Exploded on the chamber axis.</p>
+
+<p class="lede">This is a spring driven press that sits on top of a cup rather than a carafe. Ground coffee and water go in a 95 millimeter stainless chamber, a piston with a 61 millimeter face is cocked against a spring, and releasing it drives the brew down through a mesh filter, into a cone, and down the cone wall into whatever is underneath.</p>
+
+<p>The whole machine is stainless. Structural parts are 304, and the two parts that touch coffee or a cup rim, the filter and the rest flange, are 316. The chamber is bored tube at 67 outside and 62 inside with a 2.5 wall, the piston is 61 by 14 out of billet, and the lock tabs come off 4.75 millimeter sheet. A laser and CNC service carries both alloys in these thicknesses, and the largest billet part here sits well inside a typical machining envelope.</p>
+
+<p>The bore is the number everything else hangs from. Sixty two millimeters gives about thirty square centimeters of piston face, which puts a hundred newton spring at roughly a third to two thirds of a bar. That is the pressure band the review was aiming for, and it is also what keeps the seal in easy territory instead of asking a soft lip to hold back something it will take a set from.</p>
+
+<p>One knob does everything. It is a ball on a hexagonal post, fixed to a rigid rod that runs down to the piston, and the hex keys into a matching bore in the lid collar. Twisting the ball twists the lid into the three tabs on the chamber rim. Pulling the same ball straight up slides along that hex and cocks the stroke. The painted mark on the ball is the only way to read where the lock is, since a sphere gives up no other clue.</p>
+
+<p>The twist lock is now the only thing holding a cocked spring. An earlier pass had a spring loaded pin and notch doing the same job, and it is gone because it duplicated the tabs. That consolidation leaves an open item that matters more than any dimension on these sheets. Nothing yet stops a person from pulling the knob before the lid is fully twisted home, and nothing stops a twist while the stroke is cocked or running. That interlock is not modeled here and it needs to exist before anything gets cut.</p>
+
+<p>Three other things are still undecided. The seal is silicone or FKM depending on how each behaves after compression set at ninety five degrees and after caustic dishwashing. The damper has to be settled on whether the oil is isolated from the brew path and whether descent speed is fixed or adjustable. The spring itself is drawn at a twenty millimeter cocked length as a placeholder, which is fine, because the finding was that the force matters and the coil geometry does not, so long as cocking stays at or under a hundred newtons.</p>
+
+<p>The rest flange is the quiet piece of cleverness. It is a six millimeter 316 plate, 120 across with a 63 hole, and it catches the rim of any cup wider than the cone so the brewer perches instead of sinking into the drink. The funnel does the matching trick underneath by running coffee down its wall rather than dropping it off a flat face, so one cone serves a range of cup diameters. Both still want checking against real cup rims.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+
 (function(){
   if(!window.THREE){
-    document.getElementById('stage-cut').innerHTML='<p class="warn">The three dimensional sheets need a browser with WebGL and a network connection for the geometry library. Sheets one through three above are complete on their own.</p>';
-    document.getElementById('stage-exp').innerHTML='<p class="warn">Same as above.</p>';
+    document.getElementById('stage-cut1').innerHTML='<p class="warn">The three dimensional sheets need a browser with WebGL and a network connection for the geometry library. The flat sheets above are complete on their own.</p>';
+    document.getElementById('stage-exp1').innerHTML='<p class="warn">Same as above.</p>';
     return;
   }
   var T=THREE, PI=Math.PI;
+  function onScreen(el){var b=el.getBoundingClientRect();
+    return b.bottom>-80 && b.top<(window.innerHeight||800)+80;}
   var CUT=[new T.Plane(new T.Vector3(-1,0,0),0.0), new T.Plane(new T.Vector3(0,0,-1),1.31)];
 
   function M(color,extra,clip){
@@ -515,12 +876,13 @@
     }
     window.addEventListener('resize',resize); resize(); place();
 
-    var down=false,px=0,py=0;
+    var down=false,px=0,py=0,touchy=false;
     holder.addEventListener('pointerdown',function(e){down=true;px=e.clientX;py=e.clientY;
-      holder.classList.add('drag');holder.setPointerCapture(e.pointerId);opts.onDrag&&opts.onDrag();});
+      holder.classList.add('drag');touchy=(e.pointerType==='touch');if(!touchy) holder.setPointerCapture(e.pointerId);opts.onDrag&&opts.onDrag();});
     holder.addEventListener('pointermove',function(e){
       if(!down) return;
-      az-=(e.clientX-px)*0.007; el+=(e.clientY-py)*0.005;
+      az-=(e.clientX-px)*0.007;
+      if(!touchy) el+=(e.clientY-py)*0.005;
       if(opts.clamp){az=Math.max(0.22,Math.min(1.30,az));}
       el=Math.max(-0.12,Math.min(0.85,el));
       px=e.clientX;py=e.clientY;place();
@@ -548,12 +910,12 @@
         t.el.style.top=((-v.y*0.5+0.5)*h+t.dy)+'px';
       });
     }
-    return {P:P,cam:cam,render:function(){r.render(sc,cam);marks();},
+    return {P:P,cam:cam,holder:holder,render:function(){r.render(sc,cam);marks();},
       home:function(){az=opts.az;el=opts.el;dist=opts.dist;place();},
       spin:function(a){az+=a;place();},resize:resize};
   }
 
-  var cut=stage('cv-cut','lb-cut',{clip:true,az:0.78,el:0.30,dist:36,ty:7.4,tz:0.6,clamp:true,
+  var cut=stage('cv-cut1','lb-cut1',{clip:true,az:0.78,el:0.30,dist:36,ty:7.4,tz:0.6,clamp:true,
     labels:[
       {part:'motor',text:'motor and gearbox'},
       {part:'pinion',text:'pinion on rack',dx:66,dy:-8},
@@ -563,7 +925,7 @@
       {part:'collar',text:'travel collar',hot:true,dx:70}
     ]});
 
-  var exp=stage('cv-exp','lb-exp',{clip:false,az:0.85,el:0.16,dist:46,ty:8.2,tz:0.4,clamp:false,
+  var exp=stage('cv-exp1','lb-exp1',{clip:false,az:0.85,el:0.16,dist:46,ty:8.2,tz:0.4,clamp:false,
     labels:[
       {part:'collar',text:'travel collar and switch',dx:96},
       {part:'mast',text:'rod shroud',dx:-58},
@@ -594,21 +956,21 @@
     exp.P._mv.position.set(0,0,0);
   }
 
-  var slider=document.getElementById('sl-exp');
+  var slider=document.getElementById('sl-exp1');
   slider.addEventListener('input',function(){setExplode(slider.value/100);});
   setExplode(1);
 
-  var spinning=true, btnSpin=document.getElementById('btn-spin');
+  var spinning=true, btnSpin=document.getElementById('btn-spin1');
   btnSpin.addEventListener('click',function(){
     spinning=!spinning; btnSpin.textContent=spinning?'stop rotation':'rotate';
   });
 
-  var playing=true, clock=0, last=performance.now(), btnPlay=document.getElementById('btn-play'),
-      phase=document.getElementById('phase');
+  var playing=true, clock=0, last=performance.now(), btnPlay=document.getElementById('btn-play1'),
+      phase=document.getElementById('phase1');
   btnPlay.addEventListener('click',function(){
     playing=!playing; btnPlay.textContent=playing?'pause':'play';
   });
-  document.getElementById('btn-view').addEventListener('click',function(){cut.home();});
+  document.getElementById('btn-view1').addEventListener('click',function(){cut.home();});
 
   var STROKE=4.85;
   function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
@@ -634,7 +996,301 @@
     cut.P.gcapB.scale.y=gh/0.5; cut.P.gcapB.position.y=0.93+gh/2;
     if(phase) phase.textContent=c.n;
     if(spinning) exp.spin(0.0022);
-    cut.render(); exp.render();
+    if(onScreen(cut.holder)) cut.render();
+    if(onScreen(exp.holder)) exp.render();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+
+(function(){
+  if(!window.THREE){
+    document.getElementById('stage-cut2').innerHTML='<p class="warn">The three dimensional sheets need a browser with WebGL and a connection for the geometry library. The flat sheets above are complete on their own.</p>';
+    document.getElementById('stage-exp2').innerHTML='<p class="warn">Same as above.</p>';
+    return;
+  }
+  var T=THREE, PI=Math.PI;
+  function onScreen(el){var b=el.getBoundingClientRect();
+    return b.bottom>-80 && b.top<(window.innerHeight||800)+80;}
+  var CUT=[new T.Plane(new T.Vector3(-1,0,0),0), new T.Plane(new T.Vector3(0,0,-1),0)];
+
+  function HelixGeo(radius,height,turns,seg,wire){
+    var pts=[],i,a;
+    for(i=0;i<=seg;i++){
+      a=2*PI*turns*(i/seg);
+      pts.push(new T.Vector3(radius*Math.cos(a), height*(i/seg)-height/2, radius*Math.sin(a)));
+    }
+    return new T.TubeGeometry(new T.CatmullRomCurve3(pts),seg,wire,8,false);
+  }
+
+  function M(c,extra,clip){
+    var o={color:c,roughness:0.35,metalness:0.75,side:T.DoubleSide};
+    if(extra) for(var k in extra) o[k]=extra[k];
+    if(clip){o.clippingPlanes=CUT;o.clipIntersection=true;}
+    return new T.MeshStandardMaterial(o);
+  }
+
+  function build(clip){
+    var g=new T.Group(), P={};
+    var mSteel=M(0xd7dadd,null,clip),
+        mSteelN=M(0xd7dadd,null,false),
+        mPol=M(0xe9ebec,{roughness:0.12,metalness:0.9},false),
+        mMesh=M(0xb7bcc2,{roughness:0.25},false),
+        mMeshC=M(0xb7bcc2,{roughness:0.25},clip),
+        mSeal=M(0x2a2a2a,{roughness:0.6,metalness:0.1},false),
+        mDark=M(0x1c1c1c,{roughness:0.4,metalness:0.6},false),
+        mLock=M(0x3f6e4a,{roughness:0.5,metalness:0.3},false),
+        mMark=M(0xb0402f,{roughness:0.6,metalness:0.1},false),
+        mPuck=M(0x2c1c12,{roughness:0.9,metalness:0.0},clip),
+        mMilk=M(0xf3e6c9,{roughness:0.4,metalness:0.0},clip),
+        mCof=M(0x3b2417,{roughness:0.3,metalness:0.0},clip),
+        mGlass=new T.MeshPhysicalMaterial({color:0xdfe8ea,transparent:true,opacity:0.28,
+          roughness:0.05,metalness:0,side:T.DoubleSide,depthWrite:false});
+
+    function mesh(name,geo,mat,x,y,z,rx,ry,rz,parent){
+      var m=new T.Mesh(geo,mat);
+      m.position.set(x||0,y||0,z||0);
+      if(rx||ry||rz) m.rotation.set(rx||0,ry||0,rz||0);
+      (parent||g).add(m); P[name]=m; return m;
+    }
+
+    mesh('stand',new T.CylinderGeometry(35,37,15,48),mSteel,0,7.5,0);
+    mesh('cup',new T.CylinderGeometry(30,26,60,48,1,true),mGlass,0,45,0);
+    mesh('milk',new T.CylinderGeometry(25,25.5,10,48),mMilk,0,20,0);
+    mesh('milkA',new T.PlaneGeometry(25,10),mMilk,0.01,20,12.5,0,PI/2,0);
+    mesh('milkB',new T.PlaneGeometry(25,10),mMilk,12.5,20,0.01);
+    mesh('coffee',new T.CylinderGeometry(25,25,1,48),mCof,0,25.5,0);
+    mesh('cofA',new T.PlaneGeometry(25,1),mCof,0.02,25.5,12.5,0,PI/2,0);
+    mesh('cofB',new T.PlaneGeometry(25,1),mCof,12.5,25.5,0.02);
+
+    var TB=152;
+    mesh('tube',new T.CylinderGeometry(33.5,33.5,95,48,1,true),mSteel,0,TB,0);
+    for(var i=0;i<3;i++){
+      var a=(i/3)*PI*2;
+      mesh('tab'+i,new T.BoxGeometry(10,4,5),mSteelN,Math.cos(a)*34.5,TB+47.5,Math.sin(a)*34.5,0,-a,0);
+    }
+    var lathe=[];
+    lathe.push(new T.Vector2(31.5,-3));lathe.push(new T.Vector2(60,-3));
+    lathe.push(new T.Vector2(60,3));lathe.push(new T.Vector2(31.5,3));
+    lathe.push(new T.Vector2(31.5,-3));
+    mesh('flange',new T.LatheGeometry(lathe,60),mMeshC,0,104.5,0);
+    mesh('funnel',new T.CylinderGeometry(31,8,26,40,1,true),mSteel,0,91.5,0);
+
+    mesh('puck',new T.CylinderGeometry(30,30,14,32),mPuck,0,118,0);
+    mesh('puckA',new T.PlaneGeometry(30,14),mPuck,0.01,118,15,0,PI/2,0);
+    mesh('puckB',new T.PlaneGeometry(30,14),mPuck,15,118,0.01);
+    mesh('filter',new T.CylinderGeometry(30,30,1.2,32),mMesh,0,111,0);
+
+    var pg=new T.Group(); pg.position.y=TB+20; g.add(pg); P.pistonGroup=pg;
+    mesh('piston',new T.CylinderGeometry(30.5,30.5,14,48),mSteelN,0,0,0,0,0,0,pg);
+    mesh('seal',new T.TorusGeometry(30.5,1.6,12,48),mSeal,0,0,0,PI/2,0,0,pg);
+    mesh('rod',new T.CylinderGeometry(3,3,78,24),mPol,0,39,0,0,0,0,pg);
+    mesh('damperRod',new T.CylinderGeometry(2,2,20,20),mPol,18,10,0,0,0,0,pg);
+    var kg=new T.Group(); pg.add(kg); P.knobGroup=kg;
+    mesh('knobPost',new T.CylinderGeometry(5,5,10,6),mPol,0,83,0,0,0,0,kg);
+    mesh('knob',new T.SphereGeometry(9,32,24),mPol,0,97,0,0,0,0,kg);
+    mesh('knobMark',new T.BoxGeometry(3,3,2),mMark,0,97,9.2,0,0,0,kg);
+
+    mesh('spring',HelixGeo(15,20,4,180,0.8),M(0xbfc4c9,{roughness:0.3},false),0,189,0);
+
+    var lg=new T.Group(); lg.position.y=TB+55; g.add(lg); P.lidGroup=lg;
+    mesh('lid',new T.CylinderGeometry(38,38,18,48),mSteelN,0,0,0,0,0,0,lg);
+    P.grooves=[];
+    for(var j=0;j<3;j++){
+      var b=(j/3)*PI*2;
+      var gr=mesh('groove'+j,new T.BoxGeometry(11,3,6),mLock.clone(),
+        Math.cos(b)*34.5,-8,Math.sin(b)*34.5,0,-b,0,lg);
+      P.grooves.push(gr);
+    }
+    mesh('collar',new T.CylinderGeometry(10,10,14,6),mDark,0,15,0,0,0,0,lg);
+    mesh('damperSleeve',new T.CylinderGeometry(6,6,14,24),
+      M(0x2a2a2a,{roughness:0.4,metalness:0.5,transparent:true,opacity:0.85},false),18,-16,0,0,0,0,lg);
+
+    P._g=g;
+    return P;
+  }
+
+  function stage(canvasId,layerId,opts){
+    var canvas=document.getElementById(canvasId), holder=canvas.parentNode,
+        layer=document.getElementById(layerId);
+    var r=new T.WebGLRenderer({canvas:canvas,antialias:true});
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    r.localClippingEnabled=true;
+    var sc=new T.Scene(); sc.background=new T.Color(0xf1efe9);
+    var cam=new T.PerspectiveCamera(30,1,1,4000);
+    sc.add(new T.HemisphereLight(0xffffff,0xddddd0,0.9));
+    var d1=new T.DirectionalLight(0xffffff,0.9); d1.position.set(180,320,240); sc.add(d1);
+    var d2=new T.DirectionalLight(0xffffff,0.35); d2.position.set(-200,80,-180); sc.add(d2);
+    var P=build(opts.clip); sc.add(P._g);
+
+    var az=opts.az, el=opts.el, dist=opts.dist, tgt=new T.Vector3(0,opts.ty,0);
+    function place(){
+      cam.position.set(dist*Math.cos(el)*Math.sin(az), tgt.y+dist*Math.sin(el),
+        dist*Math.cos(el)*Math.cos(az));
+      cam.lookAt(tgt);
+    }
+    function resize(){
+      var w=holder.clientWidth,h=holder.clientHeight;
+      if(!w||!h) return;
+      r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+    }
+    window.addEventListener('resize',resize); resize(); place();
+
+    var down=false,px=0,py=0,touchy=false;
+    holder.addEventListener('pointerdown',function(e){down=true;px=e.clientX;py=e.clientY;
+      holder.classList.add('drag');touchy=(e.pointerType==='touch');if(!touchy) holder.setPointerCapture(e.pointerId);});
+    holder.addEventListener('pointermove',function(e){
+      if(!down) return;
+      az-=(e.clientX-px)*0.007;
+      if(!touchy) el+=(e.clientY-py)*0.005;
+      if(opts.clamp) az=Math.max(0.25,Math.min(1.30,az));
+      el=Math.max(-0.15,Math.min(0.85,el));
+      px=e.clientX;py=e.clientY;place();
+    });
+    holder.addEventListener('pointerup',function(){down=false;holder.classList.remove('drag');});
+    holder.addEventListener('pointercancel',function(){down=false;holder.classList.remove('drag');});
+
+    var tags=[];
+    (opts.labels||[]).forEach(function(L){
+      var e2=document.createElement('div');
+      e2.className='tag'+(L.hot?' hot':'');
+      e2.textContent=L.text;
+      layer.appendChild(e2);
+      tags.push({el:e2,part:L.part,dx:L.dx||0,dy:L.dy||0});
+    });
+    var v=new T.Vector3();
+    function marks(){
+      var w=holder.clientWidth,h=holder.clientHeight;
+      tags.forEach(function(t){
+        var m=P[t.part]; if(!m){t.el.style.display='none';return;}
+        m.getWorldPosition(v); v.project(cam);
+        if(v.z>1){t.el.style.display='none';return;}
+        t.el.style.display='block';
+        t.el.style.left=((v.x*0.5+0.5)*w+t.dx)+'px';
+        t.el.style.top=((-v.y*0.5+0.5)*h+t.dy)+'px';
+      });
+    }
+    return {P:P,holder:holder,render:function(){r.render(sc,cam);marks();},
+      home:function(){az=opts.az;el=opts.el;dist=opts.dist;place();},
+      spin:function(a){az+=a;place();}};
+  }
+
+  var cut=stage('cv-cut2','lb-cut2',{clip:true,az:0.80,el:0.26,dist:470,ty:150,clamp:true,
+    labels:[
+      {part:'knob',text:'ball knob'},
+      {part:'lid',text:'lid and twist lock',dx:78},
+      {part:'spring',text:'spring',hot:true,dx:-52},
+      {part:'piston',text:'piston and seal',dx:-70},
+      {part:'puck',text:'puck and filter',dx:-68},
+      {part:'funnel',text:'funnel',dx:62},
+      {part:'coffee',text:'cup filling',dx:64,dy:10}
+    ]});
+
+  var exp=stage('cv-exp2','lb-exp2',{clip:false,az:0.85,el:0.10,dist:1080,ty:230,clamp:false,
+    labels:[
+      {part:'knob',text:'ball knob and index mark',dx:96},
+      {part:'lid',text:'lid, collar, damper cartridge',dx:104},
+      {part:'spring',text:'spring, 302 wire',hot:true,dx:-70},
+      {part:'rod',text:'rod, polished 304',dx:-66},
+      {part:'piston',text:'piston, 61 billet',dx:78},
+      {part:'seal',text:'u cup seal',dx:-56},
+      {part:'tube',text:'chamber, 67 by 62 by 95',dx:96},
+      {part:'tab0',text:'lock tabs',dx:-48},
+      {part:'puck',text:'coffee puck',dx:-56},
+      {part:'filter',text:'316 mesh, 60 disc',dx:74},
+      {part:'flange',text:'rest flange, 120',dx:-72},
+      {part:'funnel',text:'funnel and spout',dx:70},
+      {part:'cup',text:'150 ml cup',dx:-56},
+      {part:'stand',text:'stand',dx:-44}
+    ]});
+  ['milk','milkA','milkB','coffee','cofA','cofB'].forEach(function(n){exp.P[n].visible=false;});
+
+  var OFF={stand:[0,-47,0],cup:[0,-10.5,0],funnel:[0,20,0],flange:[0,42,0],
+    puck:[0,61,0],puckA:[0,61,0],puckB:[0,61,0],filter:[0,80,0],
+    tube:[0,104,0],tab0:[0,104,0],tab1:[0,104,0],tab2:[0,104,0],
+    pistonGroup:[0,146,0],seal:[0,-18,0],spring:[0,260,0],lidGroup:[0,285,0]};
+  var HOME={};
+  for(var k in OFF){ if(exp.P[k]) HOME[k]=exp.P[k].position.clone(); }
+  function setExplode(t){
+    for(var k in OFF){
+      var m=exp.P[k]; if(!m) continue;
+      m.position.set(HOME[k].x+OFF[k][0]*t, HOME[k].y+OFF[k][1]*t, HOME[k].z+OFF[k][2]*t);
+    }
+  }
+  var slider=document.getElementById('sl-exp2');
+  slider.addEventListener('input',function(){setExplode(slider.value/100);});
+  setExplode(1);
+
+  var spinning=true, btnSpin=document.getElementById('btn-spin2');
+  btnSpin.addEventListener('click',function(){
+    spinning=!spinning; btnSpin.textContent=spinning?'stop rotation':'rotate';
+  });
+
+  var playing=true, phase=0, cupFill=0, last=performance.now(),
+      btnPlay=document.getElementById('btn-play2'), pv=document.getElementById('phase2');
+  btnPlay.addEventListener('click',function(){
+    playing=!playing; btnPlay.textContent=playing?'pause':'play';
+  });
+  document.getElementById('btn-view2').addEventListener('click',function(){cut.home();});
+
+  var TB=152, TRAVEL=34, MAXFILL=42, PERSTROKE=7, TWIST=60*PI/180,
+      T_UNLOCK=0.10, T_PRESS=0.45, T_HOLD=0.50, T_RETRACT=0.85,
+      SPRING_TOP=TB+47, SPRING_FREE=20;
+  var GREEN=new T.Color(0x3f6e4a), GREY=new T.Color(0x8f8b83);
+
+  function pistonFrac(p){
+    if(p<T_UNLOCK) return 0;
+    if(p<T_PRESS) return (p-T_UNLOCK)/(T_PRESS-T_UNLOCK);
+    if(p<T_HOLD) return 1;
+    if(p<T_RETRACT) return 1-(p-T_HOLD)/(T_RETRACT-T_HOLD);
+    return 0;
+  }
+  function knobTwist(p){
+    if(p<T_UNLOCK) return (p/T_UNLOCK)*TWIST;
+    if(p<T_RETRACT) return TWIST;
+    return TWIST*(1-(p-T_RETRACT)/(1-T_RETRACT));
+  }
+  function dripFrac(p){
+    if(p<T_PRESS) return 0;
+    if(p<T_HOLD) return (p-T_PRESS)/(T_HOLD-T_PRESS);
+    return 1;
+  }
+  function phaseName(p){
+    if(p<T_UNLOCK) return 'twisting the knob, lock releasing';
+    if(p<T_PRESS) return 'spring driving the piston, damper metering the fall';
+    if(p<T_HOLD) return 'held at the bottom, six millimeters off the puck';
+    if(p<T_RETRACT) return 'piston retracting, spring recocking';
+    return 'twisting back to the home mark, ready to repeat';
+  }
+
+  function frame(now){
+    var dt=Math.min((now-last)/1000,0.06); last=now;
+    if(playing){
+      phase+=dt*0.35;
+      if(phase>=1){ phase=0; cupFill=Math.min(MAXFILL,cupFill+PERSTROKE); }
+    }
+    var P=cut.P, f=pistonFrac(phase);
+    P.pistonGroup.position.y=TB+20-TRAVEL*f;
+    P.knobGroup.rotation.y=knobTwist(phase);
+    var pistonTop=P.pistonGroup.position.y+7;
+    var len=SPRING_TOP-pistonTop;
+    P.spring.scale.y=len/SPRING_FREE;
+    P.spring.position.y=(SPRING_TOP+pistonTop)/2;
+    var lit=(phase>=T_UNLOCK&&phase<T_RETRACT)?GREY:GREEN;
+    P.grooves.forEach(function(gr){gr.material.color.copy(lit);});
+    var level=Math.min(MAXFILL,cupFill+dripFrac(phase)*PERSTROKE);
+    var vis=level>0.2;
+    ['coffee','cofA','cofB'].forEach(function(n){P[n].visible=vis;});
+    P.coffee.scale.y=Math.max(0.01,level);
+    P.coffee.position.y=25+level/2;
+    P.cofA.scale.y=Math.max(0.01,level); P.cofA.position.y=25+level/2;
+    P.cofB.scale.y=Math.max(0.01,level); P.cofB.position.y=25+level/2;
+    if(pv) pv.textContent=phaseName(phase);
+    if(spinning) exp.spin(0.0022);
+    if(onScreen(cut.holder)) cut.render();
+    if(onScreen(exp.holder)) exp.render();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
