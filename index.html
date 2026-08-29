@@ -41,6 +41,18 @@
   .locktxt{font-size:11.5px;fill:var(--lock);}
   .med{stroke:var(--ink);stroke-width:1.4;fill:none;}
   .rule{border:0;border-top:1px solid var(--grid);margin:44px 0 30px;}
+  .bomtitle{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);
+    padding:6px 12px 12px;margin:0;max-width:none;}
+  .bomwrap{overflow-x:auto;padding:0 6px 4px;}
+  table.bom{width:100%;min-width:680px;border-collapse:collapse;font-size:12.5px;}
+  table.bom td{border-top:1px solid var(--grid);padding:6px 8px;vertical-align:top;color:var(--ink);}
+  table.bom tr:nth-child(odd) td{background:#f7f5ef;}
+  table.bom tr.bomhead td{background:#fffefb;border-top:0;border-bottom:1px solid var(--ink);
+    color:var(--ink2);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;}
+  table.bom td.n{color:var(--ink2);white-space:nowrap;}
+  table.bom tr.open td{color:var(--safety);}
+  .bomnote{font-size:13px;line-height:1.55;color:var(--ink2);padding:12px 12px 0;
+    margin:0 0 4px;max-width:none;}
   .stage{position:relative;width:74%;min-width:210px;max-width:520px;margin:0 auto;
     height:360px;background:linear-gradient(180deg,#fffefb 0%,#f1eee4 100%);
     border:1px solid var(--grid);overflow:hidden;touch-action:pan-y;cursor:grab;}
@@ -65,7 +77,7 @@
 <body>
 <div class="sheet">
 
-<p class="stamp">Two machines, twelve sheets. Part one, motorized column press. Part two, spring press brew head. Each part ends with its bill of materials.</p>
+<p class="stamp">Two machines, twelve sheets. Part one, motorized column press, inches. Part two, spring press brew head, millimeters. Each part ends with its bill of materials.</p>
 
 
 
@@ -399,205 +411,48 @@
 <p class="caption">Sheet five. Exploded along the drive axis, fifteen pieces.</p>
 
 <div class="plate">
-<svg viewBox="0 0 780 742" role="img" aria-label="motorized column press, bill of materials">
-<text class="lbl2" x="40" y="30">motorized column press, bill of materials</text>
-<line x1="40" y1="36" x2="740" y2="36" stroke="#23211d" stroke-width="1"/>
-<line x1="40" y1="58" x2="740" y2="58" stroke="#23211d" stroke-width="1.2"/>
-<text class="lbl2" x="44" y="52" text-anchor="start">item</text>
-<text class="lbl2" x="104" y="52" text-anchor="end">qty</text>
-<text class="lbl2" x="120" y="52" text-anchor="start">part</text>
-<text class="lbl2" x="384" y="52" text-anchor="start">material</text>
-<text class="lbl2" x="560" y="52" text-anchor="start">process</text>
-<text class="lbl2" x="44" y="78.0">01</text>
-<text class="lbl2" x="104" y="78.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="78.0">base plate</text>
-<text class="lbl2" x="384" y="78.0">cast aluminum</text>
-<text class="lbl2" x="560" y="78.0">make, cast and faced</text>
-<rect x="40" y="83.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="95.5">02</text>
-<text class="lbl2" x="104" y="95.5" text-anchor="end">4</text>
-<text class="lbl" x="120" y="95.5">foot</text>
-<text class="lbl2" x="384" y="95.5">molded rubber</text>
-<text class="lbl2" x="560" y="95.5">buy, stock</text>
-<text class="lbl2" x="44" y="113.0">03</text>
-<text class="lbl2" x="104" y="113.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="113.0">locating ring</text>
-<text class="lbl2" x="384" y="113.0">silicone</text>
-<text class="lbl2" x="560" y="113.0">buy, stock</text>
-<rect x="40" y="118.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="130.5">04</text>
-<text class="lbl2" x="104" y="130.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="130.5">post</text>
-<text class="lbl2" x="384" y="130.5">cast aluminum</text>
-<text class="lbl2" x="560" y="130.5">make, cast and bored</text>
-<text class="lbl2" x="44" y="148.0">05</text>
-<text class="lbl2" x="104" y="148.0" text-anchor="end">4</text>
-<text class="lbl" x="120" y="148.0">post screw m4 x 12</text>
-<text class="lbl2" x="384" y="148.0">zinc steel</text>
-<text class="lbl2" x="560" y="148.0">buy, stock</text>
-<rect x="40" y="153.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="165.5">06</text>
-<text class="lbl2" x="104" y="165.5" text-anchor="end">2</text>
-<text class="lbl" x="120" y="165.5">head housing half</text>
-<text class="lbl2" x="384" y="165.5">glass filled nylon</text>
-<text class="lbl2" x="560" y="165.5">make, injection tool</text>
-<text class="lbl2" x="44" y="183.0">07</text>
-<text class="lbl2" x="104" y="183.0" text-anchor="end">6</text>
-<text class="lbl" x="120" y="183.0">housing screw m3 x 10</text>
-<text class="lbl2" x="384" y="183.0">zinc steel</text>
-<text class="lbl2" x="560" y="183.0">buy, stock</text>
-<rect x="40" y="188.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="200.5">08</text>
-<text class="lbl2" x="104" y="200.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="200.5">dc motor, 12 volt</text>
-<text class="lbl2" x="384" y="200.5">donor tool</text>
-<text class="lbl2" x="560" y="200.5">donor, carried over</text>
-<text class="lbl2" x="44" y="218.0">09</text>
-<text class="lbl2" x="104" y="218.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="218.0">reduction gearbox</text>
-<text class="lbl2" x="384" y="218.0">donor tool</text>
-<text class="lbl2" x="560" y="218.0">donor, carried over</text>
-<rect x="40" y="223.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="235.5">10</text>
-<text class="lbl2" x="104" y="235.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="235.5">drive pinion</text>
-<text class="lbl2" x="384" y="235.5">hardened steel</text>
-<text class="lbl2" x="560" y="235.5">donor, carried over</text>
-<text class="lbl2" x="44" y="253.0">11</text>
-<text class="lbl2" x="104" y="253.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="253.0">rack rod</text>
-<text class="lbl2" x="384" y="253.0">hardened steel</text>
-<text class="lbl2" x="560" y="253.0">donor, carried over</text>
-<rect x="40" y="258.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="270.5">12</text>
-<text class="lbl2" x="104" y="270.5" text-anchor="end">2</text>
-<text class="lbl" x="120" y="270.5">rod guide bushing</text>
-<text class="lbl2" x="384" y="270.5">oil bronze</text>
-<text class="lbl2" x="560" y="270.5">buy, stock</text>
-<text class="lbl2" x="44" y="288.0">13</text>
-<text class="lbl2" x="104" y="288.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="288.0">rod shroud</text>
-<text class="lbl2" x="384" y="288.0">aluminum extrusion</text>
-<text class="lbl2" x="560" y="288.0">make, cut and drilled</text>
-<rect x="40" y="293.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="305.5">14</text>
-<text class="lbl2" x="104" y="305.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="305.5">travel collar</text>
-<text class="lbl2" x="384" y="305.5">aluminum</text>
-<text class="lbl2" x="560" y="305.5">make, turned</text>
-<text class="lbl2" x="44" y="323.0">15</text>
-<text class="lbl2" x="104" y="323.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="323.0">collar thumbscrew</text>
-<text class="lbl2" x="384" y="323.0">stainless</text>
-<text class="lbl2" x="560" y="323.0">buy, stock</text>
-<rect x="40" y="328.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="340.5">16</text>
-<text class="lbl2" x="104" y="340.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="340.5">travel limit switch</text>
-<text class="lbl2" x="384" y="340.5">microswitch</text>
-<text class="lbl2" x="560" y="340.5">buy, stock</text>
-<text class="lbl2" x="44" y="358.0">17</text>
-<text class="lbl2" x="104" y="358.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="358.0">speed selector</text>
-<text class="lbl2" x="384" y="358.0">donor tool</text>
-<text class="lbl2" x="560" y="358.0">donor, carried over</text>
-<rect x="40" y="363.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="375.5">18</text>
-<text class="lbl2" x="104" y="375.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="375.5">press and hold switch</text>
-<text class="lbl2" x="384" y="375.5">momentary</text>
-<text class="lbl2" x="560" y="375.5">buy, stock</text>
-<text class="lbl2" x="44" y="393.0">19</text>
-<text class="lbl2" x="104" y="393.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="393.0">control board</text>
-<text class="lbl2" x="384" y="393.0">populated pcb</text>
-<text class="lbl2" x="560" y="393.0">make, assembled</text>
-<rect x="40" y="398.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="410.5">20</text>
-<text class="lbl2" x="104" y="410.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="410.5">wiring harness</text>
-<text class="lbl2" x="384" y="410.5">loom</text>
-<text class="lbl2" x="560" y="410.5">make, assembled</text>
-<text class="lbl2" x="44" y="428.0">21</text>
-<text class="lbl2" x="104" y="428.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="428.0">dc inlet jack</text>
-<text class="lbl2" x="384" y="428.0">barrel, 5.5 mm</text>
-<text class="lbl2" x="560" y="428.0">buy, stock</text>
-<rect x="40" y="433.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="445.5">22</text>
-<text class="lbl2" x="104" y="445.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="445.5">power supply, 12 volt</text>
-<text class="lbl2" x="384" y="445.5">external brick</text>
-<text class="lbl2" x="560" y="445.5">buy, stock</text>
-<text class="lbl2" x="44" y="463.0">23</text>
-<text class="lbl2" x="104" y="463.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="463.0">cartridge sleeve</text>
-<text class="lbl2" x="384" y="463.0">aluminum</text>
-<text class="lbl2" x="560" y="463.0">make, turned</text>
-<rect x="40" y="468.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="480.5">24</text>
-<text class="lbl2" x="104" y="480.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="480.5">compression spring</text>
-<text class="lbl2" x="384" y="480.5">music wire</text>
-<text class="lbl2" x="560" y="480.5">buy, wound to spec</text>
-<text class="lbl2" x="44" y="498.0">25</text>
-<text class="lbl2" x="104" y="498.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="498.0">cartridge end cap</text>
-<text class="lbl2" x="384" y="498.0">aluminum</text>
-<text class="lbl2" x="560" y="498.0">make, turned</text>
-<rect x="40" y="503.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="515.5">26</text>
-<text class="lbl2" x="104" y="515.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="515.5">cartridge retaining pin</text>
-<text class="lbl2" x="384" y="515.5">stainless</text>
-<text class="lbl2" x="560" y="515.5">buy, stock</text>
-<text class="lbl2" x="44" y="533.0">27</text>
-<text class="lbl2" x="104" y="533.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="533.0">inner shaft</text>
-<text class="lbl2" x="384" y="533.0">316 stainless</text>
-<text class="lbl2" x="560" y="533.0">make, turned</text>
-<rect x="40" y="538.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="550.5">28</text>
-<text class="lbl2" x="104" y="550.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="550.5">bayonet collar</text>
-<text class="lbl2" x="384" y="550.5">316 stainless</text>
-<text class="lbl2" x="560" y="550.5">make, turned</text>
-<text class="lbl2" x="44" y="568.0">29</text>
-<text class="lbl2" x="104" y="568.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="568.0">filter screen assembly</text>
-<text class="lbl2" x="384" y="568.0">stock press screen</text>
-<text class="lbl2" x="560" y="568.0">buy, stock</text>
-<rect x="40" y="573.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="585.5">30</text>
-<text class="lbl2" x="104" y="585.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="585.5">carafe, one liter</text>
-<text class="lbl2" x="384" y="585.5">borosilicate</text>
-<text class="lbl2" x="560" y="585.5">buy, stock</text>
-<text class="lbl2" x="44" y="603.0">31</text>
-<text class="lbl2" x="104" y="603.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="603.0">lid collar</text>
-<text class="lbl2" x="384" y="603.0">glass filled nylon</text>
-<text class="lbl2" x="560" y="603.0">buy, stock</text>
-<rect x="40" y="608.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="620.5">32</text>
-<text class="lbl2" x="104" y="620.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="620.5">carafe handle</text>
-<text class="lbl2" x="384" y="620.5">glass filled nylon</text>
-<text class="lbl2" x="560" y="620.5">buy, stock</text>
-<line x1="40" y1="630.5" x2="740" y2="630.5" stroke="#23211d" stroke-width="1.2"/>
-<text class="lbl" x="44" y="654.5">thirty two line items, forty five pieces once multiples are counted</text>
-<text class="lbl2" x="44" y="671.5">eleven items made, sixteen bought, five carried over from the donor tool</text>
-<rect x="520" y="680" width="220" height="46" fill="none" stroke="#23211d" stroke-width="1"/>
-<line x1="520" y1="696" x2="740" y2="696" stroke="#23211d" stroke-width=".7"/>
-<line x1="520" y1="711" x2="740" y2="711" stroke="#23211d" stroke-width=".7"/>
-<text class="lbl2" x="527" y="692">quantities are for one machine</text>
-<text class="lbl2" x="527" y="707">no prices, the vendor quote sets those</text>
-<text class="lbl2" x="527" y="722">sheet six of twelve</text>
-</svg>
+<p class="bomtitle">motorized column press, bill of materials, inches</p>
+<div class="bomwrap"><table class="bom">
+<tr class="bomhead"><td>item</td><td>qty</td><td>part</td><td>stock to order</td><td>material</td><td>source</td></tr>
+<tr><td class="n">01</td><td class="n">1</td><td>base plate</td><td>6.0 x 8.0 x 0.80</td><td>cast aluminum</td><td class="n">make, cast and face</td></tr>
+<tr><td class="n">02</td><td class="n">4</td><td>foot</td><td>0.75 dia x 0.25</td><td>molded rubber</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">03</td><td class="n">1</td><td>locating ring</td><td>4.16 id, 0.12 cord</td><td>silicone</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">04</td><td class="n">1</td><td>post</td><td>2.00 x 1.85 x 8.27</td><td>cast aluminum</td><td class="n">make, cast and bore</td></tr>
+<tr><td class="n">05</td><td class="n">4</td><td>post screw</td><td>m4 x 12</td><td>zinc steel</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">06</td><td class="n">2</td><td>head housing half</td><td>2.60 x 2.77 x 6.08 envelope</td><td>glass filled nylon</td><td class="n">make, molded</td></tr>
+<tr><td class="n">07</td><td class="n">6</td><td>housing screw</td><td>m3 x 10</td><td>zinc steel</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">08</td><td class="n">1</td><td>dc motor, 12 volt</td><td>1.90 dia x 2.46</td><td>donor tool</td><td class="n">donor</td></tr>
+<tr><td class="n">09</td><td class="n">1</td><td>reduction gearbox</td><td>1.60 x 1.54 x 1.38</td><td>donor tool</td><td class="n">donor</td></tr>
+<tr><td class="n">10</td><td class="n">1</td><td>drive pinion</td><td>1.00 dia x 0.70</td><td>hardened steel</td><td class="n">donor</td></tr>
+<tr><td class="n">11</td><td class="n">1</td><td>rack rod</td><td>0.31 dia x 6.50</td><td>hardened steel</td><td class="n">donor</td></tr>
+<tr><td class="n">12</td><td class="n">2</td><td>rod guide bushing</td><td>0.31 id, 0.50 od, 0.40 long</td><td>oil bronze</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">13</td><td class="n">1</td><td>rod shroud</td><td>0.90 square x 4.00, 0.08 wall</td><td>aluminum extrusion</td><td class="n">make, cut</td></tr>
+<tr><td class="n">14</td><td class="n">1</td><td>travel collar</td><td>0.78 square x 0.26</td><td>aluminum</td><td class="n">make, mill</td></tr>
+<tr><td class="n">15</td><td class="n">1</td><td>collar thumbscrew</td><td>m4 x 8</td><td>stainless</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">16</td><td class="n">1</td><td>travel limit switch</td><td>0.75 x 0.40 x 0.25</td><td>microswitch</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">17</td><td class="n">1</td><td>speed selector</td><td>1.10 dia, six position</td><td>donor tool</td><td class="n">donor</td></tr>
+<tr><td class="n">18</td><td class="n">1</td><td>press and hold switch</td><td>1.20 x 0.60 x 0.22</td><td>momentary</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">19</td><td class="n">1</td><td>control board</td><td>2.20 x 1.60</td><td>populated pcb</td><td class="n">make, assemble</td></tr>
+<tr><td class="n">20</td><td class="n">1</td><td>wiring harness</td><td>five leads, 14 long</td><td>loom</td><td class="n">make, assemble</td></tr>
+<tr><td class="n">21</td><td class="n">1</td><td>dc inlet jack</td><td>5.5 mm barrel, panel mount</td><td>plated brass</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">22</td><td class="n">1</td><td>power supply</td><td>12 volt, 3 amp</td><td>external brick</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">23</td><td class="n">1</td><td>cartridge sleeve</td><td>1.50 dia bar x 2.25, finish 1.30 x 2.00</td><td>aluminum</td><td class="n">make, turn</td></tr>
+<tr><td class="n">24</td><td class="n">1</td><td>compression spring</td><td>1.10 od, 2.20 free, 5 lbf at 0.50</td><td>music wire</td><td class="n">buy, to spec</td></tr>
+<tr><td class="n">25</td><td class="n">1</td><td>cartridge end cap</td><td>1.50 dia bar x 0.40, finish 1.30 x 0.25</td><td>aluminum</td><td class="n">make, turn</td></tr>
+<tr><td class="n">26</td><td class="n">1</td><td>retaining pin</td><td>0.12 dia x 0.60</td><td>stainless</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">27</td><td class="n">1</td><td>inner shaft</td><td>0.50 dia bar x 1.00, finish 0.40 x 0.75</td><td>316 stainless</td><td class="n">make, turn</td></tr>
+<tr><td class="n">28</td><td class="n">1</td><td>bayonet collar</td><td>1.00 dia bar x 0.40, finish 0.84 x 0.30</td><td>316 stainless</td><td class="n">make, turn</td></tr>
+<tr><td class="n">29</td><td class="n">1</td><td>filter screen assembly</td><td>3.70 dia, stock press screen</td><td>mesh and silicone</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">30</td><td class="n">1</td><td>carafe, one liter</td><td>4.00 dia x 7.00</td><td>borosilicate</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">31</td><td class="n">1</td><td>lid collar</td><td>4.32 dia x 0.88</td><td>glass filled nylon</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">32</td><td class="n">1</td><td>carafe handle</td><td>2.30 loop x 0.28</td><td>glass filled nylon</td><td class="n">buy, stock</td></tr>
+</table></div>
+<p class="bomnote">Thirty two line items, forty five pieces once the four feet, the two housing halves, the two bushings and the screws are counted one by one. Eleven items are made, sixteen are bought, five carry over from the donor tool. Quantities are for one machine and no prices are shown, since the quote sets those.</p>
+<p class="bomnote">Only items 27, 28 and 29 ever touch coffee, so those three are the only stainless on the machine. Everything structural is cast or extruded aluminum, and the two housing halves are molded, which means the tooling is the real cost on this design rather than the stock.</p>
 </div>
 <p class="caption">Sheet six. Parts list for the motorized column press.</p>
 
-<p>Sheet six is the count. Thirty two line items come to forty five pieces once the four feet, the two housing halves, the two bushings and the screws are counted individually. Eleven of those items are made, sixteen are bought off a shelf, and five come across from the donor tool, which is where the cost case for this machine sits. The exploded model on sheet five shows fifteen of the pieces, the ones large enough to be worth pulling apart on screen.</p>
+<p>Every made part on sheet six carries the stock it gets cut from, not just the finished size, so the turned parts read as bar diameter first and finished diameter second. The exploded model on sheet five shows fifteen of the forty five pieces, the ones large enough to be worth pulling apart on screen.</p>
 
 <p class="lede">The machine is a countertop column. A one liter glass carafe sits in a locating ring on a cast base, a post carries the drive head over the center of the carafe, and the sealant gun rack rod comes straight down through the lid instead of straight back through a tube cradle.</p>
 
@@ -952,150 +807,39 @@
 <p class="caption">Sheet eleven. Exploded on the chamber axis.</p>
 
 <div class="plate">
-<svg viewBox="0 0 780 567" role="img" aria-label="spring press brew head, bill of materials">
-<text class="lbl2" x="40" y="30">spring press brew head, bill of materials</text>
-<line x1="40" y1="36" x2="740" y2="36" stroke="#23211d" stroke-width="1"/>
-<line x1="40" y1="58" x2="740" y2="58" stroke="#23211d" stroke-width="1.2"/>
-<text class="lbl2" x="44" y="52" text-anchor="start">item</text>
-<text class="lbl2" x="104" y="52" text-anchor="end">qty</text>
-<text class="lbl2" x="120" y="52" text-anchor="start">part</text>
-<text class="lbl2" x="384" y="52" text-anchor="start">material</text>
-<text class="lbl2" x="560" y="52" text-anchor="start">process</text>
-<text class="lbl2" x="44" y="78.0">01</text>
-<text class="lbl2" x="104" y="78.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="78.0">stand</text>
-<text class="lbl2" x="384" y="78.0">304 stainless billet</text>
-<text class="lbl2" x="560" y="78.0">make, cnc turned</text>
-<rect x="40" y="83.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="95.5">02</text>
-<text class="lbl2" x="104" y="95.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="95.5">cup, 150 ml</text>
-<text class="lbl2" x="384" y="95.5">borosilicate</text>
-<text class="lbl2" x="560" y="95.5">buy, stock</text>
-<text class="lbl2" x="44" y="113.0">03</text>
-<text class="lbl2" x="104" y="113.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="113.0">chamber tube</text>
-<text class="lbl2" x="384" y="113.0">304 bored tube</text>
-<text class="lbl2" x="560" y="113.0">make, cnc finished</text>
-<rect x="40" y="118.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="130.5">04</text>
-<text class="lbl2" x="104" y="130.5" text-anchor="end">3</text>
-<text class="lbl" x="120" y="130.5">lock tab</text>
-<text class="lbl2" x="384" y="130.5">304 sheet, 4.75</text>
-<text class="lbl2" x="560" y="130.5">make, laser cut and welded</text>
-<text class="lbl2" x="44" y="148.0">05</text>
-<text class="lbl2" x="104" y="148.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="148.0">rest flange</text>
-<text class="lbl2" x="384" y="148.0">316 plate, 6</text>
-<text class="lbl2" x="560" y="148.0">make, laser cut</text>
-<rect x="40" y="153.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="165.5">06</text>
-<text class="lbl2" x="104" y="165.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="165.5">funnel and spout</text>
-<text class="lbl2" x="384" y="165.5">304 stainless</text>
-<text class="lbl2" x="560" y="165.5">make, spun or cnc</text>
-<text class="lbl2" x="44" y="183.0">07</text>
-<text class="lbl2" x="104" y="183.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="183.0">mesh filter disc, 60</text>
-<text class="lbl2" x="384" y="183.0">316 stainless</text>
-<text class="lbl2" x="560" y="183.0">buy, preformed</text>
-<rect x="40" y="188.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="200.5">08</text>
-<text class="lbl2" x="104" y="200.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="200.5">piston</text>
-<text class="lbl2" x="384" y="200.5">304 stainless billet</text>
-<text class="lbl2" x="560" y="200.5">make, cnc turned</text>
-<text class="lbl2" x="44" y="218.0">09</text>
-<text class="lbl2" x="104" y="218.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="218.0">u cup seal</text>
-<text class="lbl2" x="384" y="218.0">silicone or fkm</text>
-<text class="lbl2" x="560" y="218.0">buy, seal supplier</text>
-<rect x="40" y="223.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="235.5">10</text>
-<text class="lbl2" x="104" y="235.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="235.5">piston rod</text>
-<text class="lbl2" x="384" y="235.5">polished 304</text>
-<text class="lbl2" x="560" y="235.5">make, turned</text>
-<text class="lbl2" x="44" y="253.0">11</text>
-<text class="lbl2" x="104" y="253.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="253.0">rod to piston pin</text>
-<text class="lbl2" x="384" y="253.0">stainless</text>
-<text class="lbl2" x="560" y="253.0">buy, stock</text>
-<rect x="40" y="258.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="270.5">12</text>
-<text class="lbl2" x="104" y="270.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="270.5">hex post</text>
-<text class="lbl2" x="384" y="270.5">304 stainless</text>
-<text class="lbl2" x="560" y="270.5">make, cnc</text>
-<text class="lbl2" x="44" y="288.0">13</text>
-<text class="lbl2" x="104" y="288.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="288.0">ball knob</text>
-<text class="lbl2" x="384" y="288.0">304 stainless</text>
-<text class="lbl2" x="560" y="288.0">make, cnc and polish</text>
-<rect x="40" y="293.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="305.5">14</text>
-<text class="lbl2" x="104" y="305.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="305.5">knob pin</text>
-<text class="lbl2" x="384" y="305.5">stainless</text>
-<text class="lbl2" x="560" y="305.5">buy, stock</text>
-<text class="lbl2" x="44" y="323.0">15</text>
-<text class="lbl2" x="104" y="323.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="323.0">index mark</text>
-<text class="lbl2" x="384" y="323.0">applied finish</text>
-<text class="lbl2" x="560" y="323.0">buy, pad print</text>
-<rect x="40" y="328.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="340.5">16</text>
-<text class="lbl2" x="104" y="340.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="340.5">spring</text>
-<text class="lbl2" x="384" y="340.5">302 wire</text>
-<text class="lbl2" x="560" y="340.5">buy, wound to spec</text>
-<text class="lbl2" x="44" y="358.0">17</text>
-<text class="lbl2" x="104" y="358.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="358.0">lid</text>
-<text class="lbl2" x="384" y="358.0">304 stainless billet</text>
-<text class="lbl2" x="560" y="358.0">make, cnc</text>
-<rect x="40" y="363.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="375.5">18</text>
-<text class="lbl2" x="104" y="375.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="375.5">hex collar</text>
-<text class="lbl2" x="384" y="375.5">304 stainless</text>
-<text class="lbl2" x="560" y="375.5">make, cnc broached</text>
-<text class="lbl2" x="44" y="393.0">19</text>
-<text class="lbl2" x="104" y="393.0" text-anchor="end">3</text>
-<text class="lbl" x="120" y="393.0">collar screw m3</text>
-<text class="lbl2" x="384" y="393.0">stainless</text>
-<text class="lbl2" x="560" y="393.0">buy, stock</text>
-<rect x="40" y="398.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="410.5">20</text>
-<text class="lbl2" x="104" y="410.5" text-anchor="end">1</text>
-<text class="lbl" x="120" y="410.5">damper cartridge</text>
-<text class="lbl2" x="384" y="410.5">sealed oil unit</text>
-<text class="lbl2" x="560" y="410.5">buy, stock</text>
-<text class="lbl2" x="44" y="428.0">21</text>
-<text class="lbl2" x="104" y="428.0" text-anchor="end">1</text>
-<text class="lbl" x="120" y="428.0">damper rod</text>
-<text class="lbl2" x="384" y="428.0">polished 304</text>
-<text class="lbl2" x="560" y="428.0">make, turned</text>
-<rect x="40" y="433.0" width="700" height="17.5" fill="#f4f1e8"/>
-<text class="lbl2" x="44" y="445.5">22</text>
-<text class="lbl2" x="104" y="445.5" text-anchor="end">open</text>
-<text class="safetxt" x="120" y="445.5">cocking interlock</text>
-<text class="lbl2" x="384" y="445.5">not yet defined</text>
-<text class="lbl2" x="560" y="445.5">open item, adds parts</text>
-<line x1="40" y1="455.5" x2="740" y2="455.5" stroke="#23211d" stroke-width="1.2"/>
-<text class="lbl" x="44" y="479.5">twenty two line items, twenty five pieces, one line still open</text>
-<text class="lbl2" x="44" y="496.5">twelve items made, nine bought, the interlock uncounted until it is designed</text>
-<rect x="520" y="505" width="220" height="46" fill="none" stroke="#23211d" stroke-width="1"/>
-<line x1="520" y1="521" x2="740" y2="521" stroke="#23211d" stroke-width=".7"/>
-<line x1="520" y1="536" x2="740" y2="536" stroke="#23211d" stroke-width=".7"/>
-<text class="lbl2" x="527" y="517">quantities are for one machine</text>
-<text class="lbl2" x="527" y="532">no prices, the vendor quote sets those</text>
-<text class="lbl2" x="527" y="547">sheet twelve of twelve</text>
-</svg>
+<p class="bomtitle">spring press brew head, bill of materials, millimeters</p>
+<div class="bomwrap"><table class="bom">
+<tr class="bomhead"><td>item</td><td>qty</td><td>part</td><td>stock to order</td><td>material</td><td>source</td></tr>
+<tr><td class="n">01</td><td class="n">1</td><td>stand</td><td>76 dia bar x 20, finish 70 top, 74 base, 15 tall</td><td>304 stainless</td><td class="n">make, cnc turn</td></tr>
+<tr><td class="n">02</td><td class="n">1</td><td>cup, 150 ml</td><td>60 dia x 60 tall</td><td>borosilicate</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">03</td><td class="n">1</td><td>chamber tube</td><td>67 od, 2.5 wall, 100 cut, finish 95</td><td>304 stainless tube</td><td class="n">make, cnc finish</td></tr>
+<tr><td class="n">04</td><td class="n">3</td><td>lock tab</td><td>10 x 5 from 4.75 sheet</td><td>304 stainless</td><td class="n">make, laser and weld</td></tr>
+<tr><td class="n">05</td><td class="n">1</td><td>rest flange</td><td>120 od, 63 id, from 6 plate</td><td>316 stainless</td><td class="n">make, laser</td></tr>
+<tr><td class="n">06</td><td class="n">1</td><td>funnel and spout</td><td>62 to 16, 26 tall, 1.5 wall, 140 blank</td><td>304 stainless</td><td class="n">make, spin</td></tr>
+<tr><td class="n">07</td><td class="n">1</td><td>mesh filter disc</td><td>60 dia</td><td>316 stainless</td><td class="n">buy, preformed</td></tr>
+<tr><td class="n">08</td><td class="n">1</td><td>piston</td><td>63 dia bar x 20, finish 61 x 14</td><td>304 stainless</td><td class="n">make, cnc turn</td></tr>
+<tr><td class="n">09</td><td class="n">1</td><td>u cup seal</td><td>62 bore, 6 section</td><td>silicone or fkm</td><td class="n">buy, seal supplier</td></tr>
+<tr><td class="n">10</td><td class="n">1</td><td>piston rod</td><td>6 dia bar x 85, finish 78</td><td>polished 304</td><td class="n">make, turn</td></tr>
+<tr><td class="n">11</td><td class="n">1</td><td>rod to piston pin</td><td>3 dia x 12 dowel</td><td>stainless</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">12</td><td class="n">1</td><td>hex post</td><td>10 across flats x 15, finish 10</td><td>304 stainless</td><td class="n">make, cnc</td></tr>
+<tr><td class="n">13</td><td class="n">1</td><td>ball knob</td><td>20 dia bar x 25, finish 18 sphere</td><td>304 stainless</td><td class="n">make, cnc and polish</td></tr>
+<tr><td class="n">14</td><td class="n">1</td><td>knob pin</td><td>3 dia x 12 dowel</td><td>stainless</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">15</td><td class="n">1</td><td>index mark</td><td>3 x 3 on the ball</td><td>applied finish</td><td class="n">buy, pad print</td></tr>
+<tr><td class="n">16</td><td class="n">1</td><td>spring</td><td>30 mean dia, 1.6 wire, four coils, 20 cocked</td><td>302 wire</td><td class="n">buy, to spec</td></tr>
+<tr><td class="n">17</td><td class="n">1</td><td>lid</td><td>78 dia bar x 24, finish 76 x 18</td><td>304 stainless</td><td class="n">make, cnc</td></tr>
+<tr><td class="n">18</td><td class="n">1</td><td>hex collar</td><td>20 dia x 14, 10 hex bore</td><td>304 stainless</td><td class="n">make, cnc broach</td></tr>
+<tr><td class="n">19</td><td class="n">3</td><td>collar screw</td><td>m3 x 8</td><td>stainless</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">20</td><td class="n">1</td><td>damper cartridge</td><td>12 dia x 14 body, 20 stroke</td><td>sealed oil unit</td><td class="n">buy, stock</td></tr>
+<tr><td class="n">21</td><td class="n">1</td><td>damper rod</td><td>4 dia bar x 25, finish 20</td><td>polished 304</td><td class="n">make, turn</td></tr>
+<tr class="open"><td class="n">22</td><td class="n">open</td><td>cocking interlock</td><td>not yet sized</td><td>not yet defined</td><td class="n">open item</td></tr>
+</table></div>
+<p class="bomnote">Twenty two line items, twenty five pieces, twelve made, nine bought, one line still open. The open line is the cocking interlock, which has no size yet because it has no design yet. Quantities are for one machine and no prices are shown, since the quote sets those.</p>
+<p class="bomnote">Six items sit in the brew path or on the cup rim and have to stay stainless, which is 03, 05, 07, 08, 09 and 21. The other six machined parts do not, and 01, 12, 13, 17 and 18 are the ones worth moving, since all five start as round bar and leave most of their weight on the floor as chips. In 6061 aluminum with a clear anodize the stock is roughly a quarter the price per pound and cuts two to three times faster, which is the larger of the two savings.</p>
+<p class="bomnote">Two other levers. Buy the chamber as drawn tube rather than boring it from bar, which is why 03 is listed as 67 by 2.5 wall stock. And the stainless that stays can be 430 rather than 304 anywhere it is not load bearing, though 430 is worse in a dishwasher over years, so that trade sits with the seal testing.</p>
 </div>
 <p class="caption">Sheet twelve. Parts list for the spring press brew head.</p>
 
-<p>Sheet twelve is the count. Twenty two line items come to twenty five pieces, twelve of them made, nine bought, and one line left open. That open line is the cocking interlock, and leaving it uncounted is the straight thing to do, since nobody yet knows whether it is one machined detent or a small mechanism with a half dozen parts of its own. Every made item here is either cnc from billet or laser cut sheet, which is why the process column is on the sheet at all. That column is what drives the quote.</p>
+<p>Sheet twelve lists stock size before finished size on every turned part, so 78 dia bar x 24 is what gets ordered for a lid that ends up 76 by 18. That gap is the answer to the price of stainless. Bar is sold by the pound and most of the pound becomes chips, so a lid, a stand and a ball knob in 6061 save more through faster cutting than through the stock price, and neither of those three parts ever meets coffee.</p>
 
 <p class="lede">This is a spring driven press that sits on top of a cup rather than a carafe. Ground coffee and water go in a 95 millimeter stainless chamber, a piston with a 61 millimeter face is cocked against a spring, and releasing it drives the brew down through a mesh filter, into a cone, and down the cone wall into whatever is underneath.</p>
 
